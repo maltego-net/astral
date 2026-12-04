@@ -1,0 +1,20 @@
+{
+  "limits": {
+    "firstLoadJsGzip": 153600,
+    "totalJsGzip": 430080,
+    "cssGzip": 28672,
+    "startupFonts": 4,
+    "spriteSheets": 716800,
+    "notesJsGzip": 204800,
+    "activityJsGzip": 61440
+  },
+  "last": {
+    "firstLoadJsGzip": 149889,
+    "totalJsGzip": 425023,
+    "cssGzip": 25127,
+    "startupFonts": 4,
+    "spriteSheets": 516512,
+    "notesJsGzip": 196889,
+    "activityJsGzip": 9935
+  }
+}

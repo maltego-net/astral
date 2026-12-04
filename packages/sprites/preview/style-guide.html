@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeCrew style guide</title>
+<style>
+:root {
+  --bg: #f4f2ee; --panel: #ffffff; --ink: #231c22; --muted: #6d6570;
+  --line: #e2ddd6; --accent: #b8541a; --chip: #efebe5;
+  --stage-light: #f6f4f0; --stage-dark: #24222b;
+  --card-light: #ffffff; --card-dark: #2d2b36;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17151b; --panel: #211f27; --ink: #eeeaf0; --muted: #a39cab;
+    --line: #34313c; --accent: #f0973a; --chip: #2c2934;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17151b; --panel: #211f27; --ink: #eeeaf0; --muted: #a39cab;
+  --line: #34313c; --accent: #f0973a; --chip: #2c2934;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 0 0 6px; }
+.lead { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+canvas.spr { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.controls { position: sticky; top: 0; z-index: 5; background: var(--bg);
+  padding: 10px 0; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ctl > span { color: var(--muted); font-size: 13px; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;
+  padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.15); font-weight: 600; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 12px; }
+.agent { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--line); }
+.agent.light { background: var(--card-light); color: #231c22; border-color: #e2ddd6; }
+.agent.dark { background: var(--card-dark); color: #eeeaf0; border-color: #3a3744; }
+.agent .meta { min-width: 0; }
+.agent .who { font-weight: 700; }
+.agent .role { opacity: .65; font-size: 13px; }
+.agent .status { font-size: 13px; margin-top: 2px; }
+.agent .eng { display: inline-flex; align-items: center; font-size: 12px; padding: 1px 8px;
+  border-radius: 99px; margin-top: 6px; background: rgba(127,127,127,.15); }
+.agent .vtag { margin-left: auto; align-self: flex-start; font-size: 12px; font-weight: 700; opacity: .5; }
+.section-title { margin: 28px 0 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.variant { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+.variant .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.stage { border-radius: 12px; padding: 8px; }
+.stage.light { background: var(--stage-light); border: 1px solid #e2ddd6; }
+.stage.dark { background: var(--stage-dark); border: 1px solid #3a3744; }
+.small { display: flex; flex-direction: column; gap: 8px; }
+.small .stage { display: flex; gap: 10px; align-items: flex-end; }
+.cap { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.text { flex: 1 1 260px; min-width: 240px; }
+.text p { margin: 0 0 8px; }
+.text ul { margin: 0 0 8px; padding-left: 18px; }
+.plus li::marker { content: "+  "; color: #3f9a4a; font-weight: 700; }
+.minus li::marker { content: "−  "; color: #c9453f; font-weight: 700; }
+.reco { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 12px; padding: 12px 16px; margin: 8px 0 20px; }
+.reco p { margin: 0; }
+.legend { font-size: 13px; color: var(--muted); }
+code { background: var(--chip); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+@media (max-width: 520px) { .agent .vtag { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>HomeCrew · style guide базового кота</h1>
+  <p class="lead">Шаг 1 из 9. Три варианта одного и того же кота: разные пропорции и ракурс.
+  Все нарисованы в кадре 32×32, контур 1 px, общая линия пола. Выбери один — дальше все 7 котов
+  и все анимации строим на нём.</p>
+
+  <div class="controls">
+    <div class="ctl"><span>Окрас</span><div class="seg" id="pal"></div></div>
+    <div class="ctl"><span>Ошейник</span><div class="seg" id="eng"></div></div>
+    <div class="ctl"><span>Моргание</span><div class="seg" id="blink"></div></div>
+    <div class="ctl"><span>Сетка и anchor</span><div class="seg" id="grid"></div></div>
+  </div>
+
+  <div class="reco"><p><b>Моя рекомендация — B.</b> В карточке он читается почти как A, но у него видны
+  хвост, лапы и спина, поэтому анимации (thinking, running, error, особые) получатся живее.
+  Если важнее всего крупное лицо и эмоции — бери A. Детали (глаза, хвост, полоски) можно
+  переносить между вариантами.</p></div>
+
+  <div class="section-title">Так кот выглядит в карточке агента (×3)</div>
+  <div class="cards" id="cards-light"></div>
+  <div class="cards" id="cards-dark"></div>
+
+  <div class="section-title">Варианты крупно (×4) и в реальном размере (×1, ×2)</div>
+  <div id="variants"></div>
+
+  <p class="legend">Ошейник в PNG нарисован ключевым цветом <code>#FF00FF</code>; превью (и потом
+  приложение) на лету меняет его на цвет движка. Цвета движков пока временные, выбираем на шаге 2.
+  Линия пола — нижний край строки 30, центр — между пикселями 15 и 16.</p>
+</main>
+
+<script>
+const DATA = {"engines": {"claude": "#F2555A", "codex": "#3B82F6"}, "key": "#FF00FF", "cats": {"kevin": {"name": "Kevin", "role": "Девелопер", "label": "рыжий табби"}, "dave": {"name": "Dave", "role": "Юрист", "label": "смокинг"}, "bob": {"name": "Bob", "role": "Бухгалтер", "label": "серый табби"}}, "variants": [{"id": "A", "title": "A · Чиби, анфас", "about": "Голова почти во всю ширину кадра, крупные глаза, кот смотрит прямо на зрителя.", "pros": ["лучше всех читается в маленькой карточке, эмоции видны сразу", "симметричный: проще рисовать кадры и накладывать аксессуары", "аксессуары (наушники, очки, капюшон) получаются крупными"], "cons": ["бег, прыжки и клубок в анфас выглядят статичнее", "хвосту мало места: он стоит «палочкой» сбоку"], "sheets": {"kevin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACzElEQVR4nO2Yv2vbQBTHv2kDGRrIoi0g0kUUBTqmRlMhkCVDp0LBm4b+AR5aPLRDM4gWmj8gg7dOHUIHk8mrq3g0ODhZ6gZMFy+BdMhQ1KGRej/enU4/fKI0XzDIp3vv83w+Pb13wJ3uRMp3vcR3vaQpP7b493TGw66DKkH4rpcMu05Zcyt8cgFSw/sbL0sHUcWHTb52BwCo/AOqatn8VfMgjhBEMAqirh9vg78iDrDPTerk19VRdj8ezNDa3cquAXDf02vKPogWOLu8kJhN8rU7gAWX0b9gz+UAk6zJrnCRe0B+Vm+Cb5QDygKXrTr40lsgfa5SBdECQbQo7JiyE31TMplTVpRvaQFau1vZxCBaYPL9PLs2FWUnJiiVWH6dUvGzR8B3veRw5xqAw038+PVpKaBol/o83LlGB14iZmOKLy66aVVJ2an4XA5IVz+dPOw6CF78KATX2WW+R/RuovhlpLKj+KvkBIWzjWcfuHvz958BAJuvn3PjV19ekUH83d7r+gAVKsKnRPGzHHB2ebHSGdGBifDtVggA2Ds+wd7xCTdGBcqqM1oni6Gm+NJrcDqe49HjTaUDAJjEPWy3QkziXgZPr3WajucA1nLn2OSTpTAA9PZvJAdP3nzKhQDA6UFbGgv7f8AmpXCT/CyIBEmtn6LdnC1+bju8DNV12lMHX7kdfNdLevs33PMoJpef394CAB48fMeNs1l4Op4j7K9lWy+t9+PBTJkQbfK1vUBeMhLBSh99+b2vqwds8rVHYnWUpPFgJnVheX5t8rU5QOwLTJVX/5t2cTb4ygUQT1sAdYXFip0jntxQ/pvmKxdA1ZWxgNODNvfOpQIsuwts8bVJUGxOVCDVP6OCF22Nl8mXFkA8lmIdSDX2uE2PR6FkO+w6CCLc+naUB6S2+eQOYB2aPHc6ccHdBpZ3OmyTryxCKlFzZNoPNMX/r/QbL9vLjP9P63gAAAAASUVORK5CYII=", "dave": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACQUlEQVR4nO2Yv2vCQBTHv5ZOgtBANyGQJUOEbgHngtKpUGgHV6f+Jf4DLp26drAgdLR7EdwKCnUJFTIUhCsIrulSQ37cXe5yuQu0fkEIp+99Xp53794dcNRRVHm2G3m2G9XlxxT/hGdstR2oBOHZbmS1nbLmRvjUBBwMH2/uSgeh4sMknzsDACi/gKp0809FgxhOJ/AAoSCqenkT/FwCaOtmOJ3EjkU1nE5SQVhtBx4QrTbrBs/OND8XjGrh4omEAcokQCc/VQN0woHiql4Hv7AI/nUVJoCEAUgYSDsua2da3ASQMMDy8yN+FlVZuzoU7wKs9ff1dlXKMcuOVY1p/GzyROsDzy7L5/YBVtvB5SCQgqvY0fzotitshJLOZrOn1HffDy8AgLP769R4vz9QenGWZPiiimvAarNu8NZrEu53ugCA3niE3niUGqMFmhSrF6iLn5sBhGxhWedMBwCwWM7hd7pYLOcx/PDMEyFbod+Y5FM7QQBAs5UHL14LIQDg+7384H4HAEKdYJ38OIgIUaUf2dOcKX4tnWBVtz1V8JnTwbPdCM1Waj1mi0v0fgsAaFw8p8aTVZiQLbDfxVMvud/zDkem+Pw+oKAYZcEsH+R3/cnKBJ97JVaVyt7omOAL1wDZs0DV0sWXKoIiHZZMFyYrHXzpXSAJ8P1eas/V+fK6+EKXorwgyoJVVCVf+E6QhEGu3TxkP9uh+Z0u9TBEwgBFW6BpPnUGJPdb1X+Xdogpuhw1yWc3IRolfB6oif+v9AOLIRR9b3ObOAAAAABJRU5ErkJggg==", "bob": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACxUlEQVR4nO2Yv2vbQBTHvyn20q3/gCBQVNDswRAPpUOFwEuWUkqGDB07+A8QGoz/AGEyhQwekhI8dDIYderggIesDVgYStM/IFuXFq5L7zid7k4nWb6jNF8wyOd77/P8dPfuB/CoR0kVeD4JPJ+48mOL/0RnPBpPsEsQgeeT0XjS1NwdP/B8cj6bkx9Xn8j5bN74DTb1YZOvHQEAEHU7td8EzXzU7dSJ2QnfKMKo2wHGE6RJbBREW3/eBv9AbODnDXWy/PWb/b66WWNw1GfPAArf6bPMPk1i3N3nJaZLvjZNPLiJ/gX7Qg0wqZp8huv8BlRXdRf8nSZqFXDfaoNfWgXovKJKkxhpEtd2LLMTfctk0qepZL5LCRgc9VnHNInx9fuGPZtKZicWKJV4fptS8dkUCDyf9MIhC4Iqv3rVCCjaUZ+9cAhkCyJWYxlfTLrprk5mp+KzIGgBEjNFndXdUsrsqG/ZcqTitykZv5CAXjjUwqPXLwvff36cAwCevntTaF9+/qIN4jZbSBPggs9qwN19fnCbLYzgYX8AADieTnE8nRbaZIHykv15l/zSMrjJt3jhP1c6AIBsvULYHyBbrxicPuu0ybdGfWzypVthAIhOTkudRx/eV0IAID27KLUtL2cAYLQVdslnQRCQVj91T3O2+JXH4X2ordueNvjK4RB4PolOTgvzUSwuz769BQA8HF4X2vkqvMm3WF7O2NDjlztVQbTJ146AqmL0cHhdgpv6MFnrbfClCeCztKtWN+vSKazKr02+dgSI5wJTVe3/TXd6NvjKBIi3LYB+hyXrI97cyPy75isToDqV8YD07KKw5soCbDoKbPG1FyI0CNGBCFK9GRW87tF4n/xSAsRrqcIlo7AM0a2l2J4mZdvR31td6lt1QWqbLx0BvEOTeacT74sGVnU7bJOv3ITsRK2Q6XnAFf+/0h9JkPTyUwG9lAAAAABJRU5ErkJggg=="}}, {"id": "B", "title": "B · Чиби, 3/4", "about": "Та же крупная голова, лицо почти к зрителю, тело развёрнуто вбок, хвост вверх.", "pros": ["самый живой: видны спина, лапы и весь хвост", "удобен для running, error, «добычи» и особых анимаций", "для thinking хвост виден целиком и красиво ходит", "лицо читается почти так же, как у A"], "cons": ["несимметричный: каждый кадр рисуется целиком, чуть больше работы", "кот смотрит немного вбок (при желании зеркалим целиком)"], "sheets": {"kevin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACzUlEQVR4nO2XMWjbQBSG/7iGDDFk0VZwk0WDvadCU8GQJUOmQqGbhkBXDyka2iEdRAvNGsjgrVOH0MFk8lhV9VhwaLPUCaRdNDiQDqEUdXBP3El3J+t0Pg3NDwZLp3ffu3d3794Bd7oTo07bTjptOzFtWxe/wXsZ+hbKdtRp20noW2VMhDLJZwJAOrm3vlfKCVU7Xf1U4XNXAICFO6PhOmWK3yx24hhuAKETyxi8Sb40AH+ujwEAh1s3cHobiEZTAEj/O72N9LtlBMEEnxsAAlZxVodM8tMcIMuiJNJF74h0Z/Fl8qVboAzUhJbBZ04BssfcIIYbxEIjWTvpQ0VVbFX7YAJAksvk4hsAcAfpBrGwnU5MPBVVanSiU5EKv0EaDrduUifefnokBYnaCTwaTXP7kDB4+zPLJytMNAGidhV+kzYmERw8+QlgnkyyCn0LrqRdNAtnl+crfdhJ2Jsfa33Yydnl+QqPLytpi8rdsvwmzzD0LazvvkmNr16/BwDcf/4YADDZBa4/7HMdyJ7RQgfH8u0j4wP6+A3gX3TGrRy863gAgO2TU2yfnDLvaAd5TrhBDHqG6bas6uQzSfDrlyumcRIN0HU8TKIB8x8QzwCvH1qyJFcHn4kQSQ6DnVs8fPFO2MnnV0+Fbd5wFQC40SfFTjSaoj9u5b6pm59+lCBR/kXPHiSzI5d73HXadjI7coXtdfCF1+GqEpWjOoodnXx+KfzjI/P46/tLAMDa5kFu72Uz7mz0m3HCDZA77gplkL/QXWBt82CRz7jinfnzWWiJjQzylbeA7K6QFVmOpIjRcanRxedmysHObfrsDVdz1ZcbxCDZlO6s6Jm252bgGvilrsNZlYXLBl4Xv1IA6Iy6SOR1Swdf2wpQgVeVDj43AEwVNvTydXfgcTvTNXiTfOUVQDvVdTyEviWF697/uvjCTKzBR0ZlBl83/7/SXxju2dKcdEUIAAAAAElFTkSuQmCC", "dave": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACUklEQVR4nO2YP2vcMBjGH4dMgUAF2QwHXo5gQ6Yabi5c6BQIpEPWTP0k+QJZOnXtkECgY7qXwGUq+GhvMTm4oRBQ4OBWZ0jtyrn3lfxHlgm5ZzpJln6v3pMeyQY22qikcDDMwsEwc923L/4WVSn8AHUHCgfDTPhBnS6sXPJLCcgH+Xr8qVYQTfvZGqcNn1wBACoPpsJtyhV/2xTE2fUlQoANoovJu+RrE3B2fVlATM91kQQXfE8t2DIyuUgxnc8885Nl9cEvPOC1unhbPmuCb0VkAuQihVykbCdT+2sSmYDk/g8AkJOUi1TbrpONm2IbUfztvEHdf39/ftQOZGoH/u1DIMvNSGWo9RRfTexLX3iZdM43qvLJY/DDacoOLvxA285pOp95IZAJP1gLjmJwamqUHJ9MgPAD3Nx8K8qPX74DAN59PirqDg9PGwVSVa74W8BzdtSllcPjaAQAGF+cY3xxXqpTA6RU5yzuk19aAVI+QIi9ojxJbhFHI0yS2wKe/9b9A1I+mLhsP9f8tZsgAGBnF5PJD7ZTHI/5EVdLACCzrxoR9Q/1wS+tgOl85oWDYZb8vgN2eUaCO7Yt2n8PIfa0JsepD35nN8E23wVc8slTYLWUpXL26wQA4B1cGd1X4P8eNh13nFzyta/DubyDqyqP0QE1TIIrfuMtUOcanC9HW297NvmkU2JHcaDVkryOtpmM7ox2za+0BWyp6YeSLvmb7wF9B9C3yC2g3sLiaLR2787v413JJb+xB6hBxdHIaEq2978tPu/EllVn8n3z35SeAKFnqo8uplThAAAAAElFTkSuQmCC", "bob": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAC6UlEQVR4nO2Yv8vTQBjHv31JFzf/gUBBImTuEGgGcXhDoEsXEXF4B0eHgFsJGUJwDsXpxaFDXykdnAqlTg4tdHC18AZBrD+WV+jmohCH14uX9O6apNdE8P1Cobnrc5/nnrt78lyBG90oJV3VYl3V4qpt6+KfsBodP0DRgXRVix0/KGLCVW18XdXi8+Ek/nzxOj4fTnJHs6zdv8Bn7gAAsJtKrpUgkbebSl5mLlXFF1rZTQXwA4Sey3XiGJOvki+0nP38BQBoW12YHQOL5QoAku9mx0h+d4wgVMFnWhFwGWdlqEp+kgNEWZREel8bkewsfkx+oX0jglahY/BTbwFyxkLPRei5XCNRPxmjjA6xLTtGKgAkubz/dAkAzEmGnsvtpxMTS/sqNTrRlVEZvkI62lY3cSK6uC8E8foJfLFcwfnz+lpvogbNMDtGqp3FpwObzQvZoNP9ZfgKbUwi2Ot/ZcJJW6/vcvt5q7DeRA3Mp7HZMdC2usB8mgoCzReVtPvK3aJ8hWXo+AHs03uJ8Y9XEwDArUcPAAD26QKzN2+ZDmTf0TwH382nQsdFfADS+CfAdXRohwjcMkwAQG8wQG8wSLXRDrKcCD0X9ArTfVnVyU8lwcvoQ6pzvlrAMkzMV4vUd4C/AqxxaImSXB385AisN1EDo2E8A3AZncF5+iRxgnYIAMIXL7mA2Wj4dzyGeJm+bn4iXdXiGHHpz7P+c+6VlFxbRVfWqvnc6/Ch4pWjMoodmXxmKfzl21Xq+fbHhwCAbWu8c/ayGfdq+R13tTuJE9l3fp5ytkp+rh2wbY2xbY3z/HRHbau7sxJFd8Ex+aWPgOiukBXZjqSIkXGpkcXfyZS6qsX247PkeTYaMstRxw92tt++Z9qel6Wr5h/0N05RuGjidfEPCgB9lvJEXrZk8KXtgDLwQyWDzwwAqcKA6zOYrbtDjz2YrMlXyS+9A2inLMOE4wdCuOzzL4vPzcQSfEypyOTr5v9X+g2RuwYo/VD1TAAAAABJRU5ErkJggg=="}}, {"id": "C", "title": "C · Классика, анфас", "about": "Реалистичные пропорции: голова меньше, уши выше, тело длиннее.", "pros": ["изящный, «взрослый» силуэт", "больше места под позы всем телом (потягивание, умывание)"], "cons": ["лицо мелкое: в карточке глаза и эмоции читаются хуже", "очки, гарнитура и калькулятор будут по 2–3 пикселя"], "sheets": {"kevin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACp0lEQVR4nO2YP2jbQBTGv7SFDgl40RZwncUNNqSbK9ylYMjSIVMnbx5K5wwtGpohGUQL9Vro4K1Th9ChZMpY1ckYmlCyJASyZTG4Q4eiDuZJp0OnezrppNL2A4N8f97v6e7d6e4B/6VXp9kOO812aKt9nfxbXKOB54BjtNNsh4HncM2yZYuvHQAyeLvxTOtEnrZc2eazIwBApmERbks2+HdMHAk8B30foVxWlcrkZ0aAuJ5+zd4n6sa9OQLPQeA5GPfmiTpqW3QZVMHPtQTI8PTwEu6ghenhZeI5zdEyZYOfawBI7qDFKrOlMvnaPYBGuPH8C7r37gOI15sMldssZmXFyDGZnybdS3P42gGg8Pr24LGuKd5+jdtEjh/faPtx+NvH8YuoNry+H7PGvTmLv5RV2Wm2w8iQgcjxs6vzTE6dfFYEiGpsvYmer19/BACsvnwalc0+vUj2LSECbPIzN8Gzq/MlMawI3nVHAIDN/QNs7h8kykQH+/6N8exXxWcdhL6fXGN9YzX6fzqdoOuOcDqdRHB6FvsAdznma+WzZocOE5MnP/Hw1YfMtkd7Q4w+L8BFZv9P4kdOhAhZvzKvwrb5Rgehv0m5LkOzd48AxBvNj4sdAMDy2u6innZgvyz37PNZEaBKMiyv7UZwUWXlAqrg51oCdOEo2sZUNvjsjBCAxK1LBaeDS9kZIVt8dgQQWDyTy6K6NCeLJkpt8dkDII6+eNwkUVna7Y1mcdybG0eFLT47IyQbFp2Qz9/kqBiGWdfaOvmsz6Cq89HeEAASx1TRCbFPkYSJTT5rCeg2H1kqh02/EDb5ygHICj+d5DCk7FAeG1XxWUtAeSc/GSb/+yNlH3fQMr4e2+RnDoB4t07befP0NXn5KvjalFguqkJFUmJ18v8J/QZSqG6EHIoqNgAAAABJRU5ErkJggg==", "dave": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACDklEQVR4nO2Zv0vDQBTHvxUnQTDgVgh0yZCCW6Clrm2dBFEHVyf/AP8YJ1cHBcFJ6iqlkE2og0tByCBII5S6nkO5cEZzeXe5S4vxC6H58e59rtd3dy+vwL/y5bse812P2bJfJn+N6tSpN0Bx6rsec+oNqluybPFzB4A7vDw4zu2Eii1VtvnkCAAgdSzCbckGf12nI069AR9g6XtlySRfGgHifDq9vf7RCfEQxW2LToMy+DVqB3QVRxM8v75IOcvkK60Bf1HkAXgc3iOOJoijSSGbVRN5EXwb7hmx0ZU4qFnTgmKTFnkADs/znVJsdEXxq8NW3gYHg6vk/OPiDgCwdbaf3Ov1TpQ7sdJ83/VYp91nnXafzWdTNp9Nme96yad4zp9ze1OZoE0+KQLi+B2Os51ch+MRgmYL4XgEAN/OxTamZJNP2p+TkdzYRBg+SG2DoAt8zgBAe/9fNX7SCQZGOky+CtvmVz4RUtoFdtuLfZ6vxOzpCABQ27kBIKzAkanu2eeTBiArJ+fgtPjbmsk1wBa/8lOAXBFSlemKkC2+cgTIXnRkz0wVSk3ztabAb+mmLAXlv6KpqDDJJ1eEZMAsuMmKkC2+Vk2QKwi6C5CQppYpE/zK7wKZEWDqDw5dH2XxtaYAz8R4CCbXzZa0XZECqS2+dADE4oNqoSHdVufLl8HPLYsrUTNUpCy+TH4l9AVK2rrVhwXzTAAAAABJRU5ErkJggg==", "bob": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACoklEQVR4nO2YMYsTQRTH/0rS2PkF9jiQPVjbKwIJnFgYFq5VRAQttLPIBwhbhHyALQ6EeMUWnhwRrIQQK4scpLAWDIJg4IprrrNRmKve3uxcZufN7s7uof4hZLI7836Tt29m3zzgv8wKPF8Eni9c9W+Sf5NrdDAag2M08HwxGI25ZtlqjB94vpgkU7E++iAmyTTXszZ9rwufHQEAELZb2idBng/bLRuTVnLBLzTbwWiMOBoK9VpdqpJ/I++mup7Cdguz338AAIuTJXrdzpW23AcA4miIrz9XuZwm+VZLQIUvTpaZttzHhVzwrRxAIm+brrlSlXzjHkAefvnsIe5u7QC4XG8qVO1DT6WM5PBWZfrTHL7RARRee63XRmOro/sZeK/bwZf5R+M4Dl+2o9vw4miYtnf7+yy+cRMkQ0VEEy+zCbrmsyJAVvjgXtr+9W4KALj15FF6bfbpc2ZsFRHQJD/NribJVKxPz8T69EwEnp9+y226T/2rzARd8VmJ0LfVd+z4d9Lf8+UC/U4P8+UCADJteUxVcslnrU3yZPj0OQavXuT2jQ8OMXubAEDhtX/d+OkkBATrU+VR2DW/UCL0N8nqMPQmeQ/gcie+/eMxAOB8+xiAtANH1UyuDj4rAnRFhvPt4xQui1u84Mol32oJcFLLKtLfOvlGB8jel09dOjglLlVFgWs+OwIInJdZ0b1NkyxbKHXFZzsgc+aW0k0SXdt0eqOnuNvfLxwVrvi5DpDDTzUsT0LNv2michjmHWub5LNeg7rB8cEhAGTSVHkS8pgyBROXfNYSMG0+3AkXfUO45GsdkBd+JqlhSNUhGxt18VlLQHcmpxMX/Y4j/Zhet1O4QuySn+sAufiwaee1GVvkz9fBN5bErKgalSmJNcn/J3QBtXbSOTle/ckAAAAASUVORK5CYII="}}]};
+const state = { pal: "kevin", eng: "claude", blink: true, grid: false };
+const images = {};
+const cache = new Map();
+
+function rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+
+function seg(id, options, key) {
+  const el = document.getElementById(id);
+  for (const [value, label, color] of options) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = (color ? `<span class="dot" style="background:${color}"></span>` : "") + label;
+    b.onclick = () => { state[key] = value; sync(); };
+    b.dataset.value = String(value);
+    el.appendChild(b);
+  }
+}
+
+function sync() {
+  for (const [id, key] of [["pal", "pal"], ["eng", "eng"], ["blink", "blink"], ["grid", "grid"]]) {
+    for (const b of document.getElementById(id).children)
+      b.setAttribute("aria-pressed", String(b.dataset.value === String(state[key])));
+  }
+  const cat = DATA.cats[state.pal];
+  const engName = state.eng === "key" ? "ключевой цвет" : state.eng === "claude" ? "Claude" : "Codex";
+  const engColor = state.eng === "key" ? DATA.key : DATA.engines[state.eng];
+  for (const el of document.querySelectorAll(".who")) el.textContent = cat.name;
+  for (const el of document.querySelectorAll(".role")) el.textContent = cat.role + " · " + cat.label;
+  for (const el of document.querySelectorAll(".eng"))
+    el.innerHTML = `<span class="dot" style="background:${engColor}"></span>${engName}`;
+}
+
+// Лист кадров с перекрашенным ошейником (кэшируем).
+function sheet(vid) {
+  const k = vid + "|" + state.pal + "|" + state.eng;
+  if (cache.has(k)) return cache.get(k);
+  const img = images[vid + "|" + state.pal];
+  if (!img || !img.complete) return null;
+  const c = document.createElement("canvas");
+  c.width = img.width; c.height = img.height;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(img, 0, 0);
+  if (state.eng !== "key") {
+    const [kr, kg, kb] = rgb(DATA.key), [r, g, b] = rgb(DATA.engines[state.eng]);
+    const d = ctx.getImageData(0, 0, c.width, c.height);
+    for (let i = 0; i < d.data.length; i += 4) {
+      if (d.data[i] === kr && d.data[i + 1] === kg && d.data[i + 2] === kb && d.data[i + 3] === 255) {
+        d.data[i] = r; d.data[i + 1] = g; d.data[i + 2] = b;
+      }
+    }
+    ctx.putImageData(d, 0, 0);
+  }
+  cache.set(k, c);
+  return c;
+}
+
+function makeCanvas(vid, scale, phase, dark) {
+  const c = document.createElement("canvas");
+  c.className = "spr";
+  c.width = c.height = 32 * scale;
+  c.dataset.v = vid; c.dataset.s = scale; c.dataset.p = phase; c.dataset.dark = dark ? "1" : "";
+  return c;
+}
+
+function frameAt(t, phase) {
+  if (!state.blink) return 0;
+  const p = (t + phase) % 3800;
+  return (p < 150 || (p > 330 && p < 470 && phase % 2 === 0)) ? 1 : 0;
+}
+
+function draw(t) {
+  for (const c of document.querySelectorAll("canvas.spr")) {
+    const s = +c.dataset.s, src = sheet(c.dataset.v);
+    const ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (!src) continue;
+    const f = frameAt(t, +c.dataset.p);
+    ctx.drawImage(src, f * 32, 0, 32, 32, 0, 0, 32 * s, 32 * s);
+    if (state.grid && s >= 3) {
+      ctx.fillStyle = c.dataset.dark ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.07)";
+      for (let i = 1; i < 32; i++) { ctx.fillRect(i * s, 0, 1, 32 * s); ctx.fillRect(0, i * s, 32 * s, 1); }
+      ctx.fillStyle = "rgba(0,160,255,.8)";
+      ctx.fillRect(0, 31 * s, 32 * s, 1);          // линия пола
+      ctx.fillRect(16 * s, 0, 1, 32 * s);          // центр
+      ctx.fillStyle = "rgba(255,40,80,.95)";
+      ctx.fillRect(16 * s - 3, 31 * s - 3, 6, 6);  // anchor
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+function card(v, dark, i) {
+  const el = document.createElement("div");
+  el.className = "agent " + (dark ? "dark" : "light");
+  el.appendChild(makeCanvas(v.id, 3, i * 1300 + (dark ? 600 : 0), dark));
+  el.insertAdjacentHTML("beforeend",
+    `<div class="meta"><div class="who"></div><div class="role"></div>
+     <div class="status">● думает над задачей…</div><div class="eng"></div></div>
+     <div class="vtag">${v.id}</div>`);
+  return el;
+}
+
+function build() {
+  seg("pal", Object.entries(DATA.cats).map(([k, c]) => [k, c.name + " · " + c.label]), "pal");
+  seg("eng", [["claude", "Claude", DATA.engines.claude], ["codex", "Codex", DATA.engines.codex],
+              ["key", "ключ", DATA.key]], "eng");
+  seg("blink", [[true, "вкл"], [false, "выкл"]], "blink");
+  seg("grid", [[false, "скрыть"], [true, "показать"]], "grid");
+  for (const b of document.getElementById("blink").children) b.onclick = () => { state.blink = b.dataset.value === "true"; sync(); };
+  for (const b of document.getElementById("grid").children) b.onclick = () => { state.grid = b.dataset.value === "true"; sync(); };
+
+  const light = document.getElementById("cards-light"), dark = document.getElementById("cards-dark");
+  const box = document.getElementById("variants");
+  DATA.variants.forEach((v, i) => {
+    light.appendChild(card(v, false, i));
+    dark.appendChild(card(v, true, i));
+    const sec = document.createElement("section");
+    sec.className = "variant";
+    sec.innerHTML = `<h2>${v.title}</h2>
+      <div class="row">
+        <div><div class="stage light" data-slot="big-l"></div><div class="cap">×4, светлый фон</div></div>
+        <div><div class="stage dark" data-slot="big-d"></div><div class="cap">×4, тёмный фон</div></div>
+        <div class="small">
+          <div><div class="stage light" data-slot="sm-l"></div><div class="cap">×1 и ×2</div></div>
+          <div><div class="stage dark" data-slot="sm-d"></div></div>
+        </div>
+        <div class="text"><p>${v.about}</p>
+          <ul class="plus">${v.pros.map(x => `<li>${x}</li>`).join("")}</ul>
+          <ul class="minus">${v.cons.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      </div>`;
+    sec.querySelector('[data-slot="big-l"]').appendChild(makeCanvas(v.id, 4, i * 900, false));
+    sec.querySelector('[data-slot="big-d"]').appendChild(makeCanvas(v.id, 4, i * 900 + 400, true));
+    for (const [slot, dk] of [["sm-l", false], ["sm-d", true]]) {
+      const st = sec.querySelector(`[data-slot="${slot}"]`);
+      st.appendChild(makeCanvas(v.id, 1, i * 700, dk));
+      st.appendChild(makeCanvas(v.id, 2, i * 700, dk));
+    }
+    box.appendChild(sec);
+    for (const [pid, uri] of Object.entries(v.sheets)) {
+      const img = new Image();
+      img.src = uri;
+      images[v.id + "|" + pid] = img;
+    }
+  });
+  sync();
+  requestAnimationFrame(draw);
+}
+build();
+</script>
+</body>
+</html>

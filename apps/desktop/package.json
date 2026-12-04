@@ -1,0 +1,29 @@
+{
+  "name": "@kityz/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Desktop island for Windows (Tauri 2): the pill above every window",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "vite:dev": "vite",
+    "vite:build": "vite build",
+    "check": "cargo test --manifest-path src-tauri/Cargo.toml && cargo deny --manifest-path src-tauri/Cargo.toml check",
+    "icons": "tauri icon ../web/public/icon-512.png"
+  },
+  "dependencies": {
+    "@kityz/core": "*",
+    "@kityz/web": "*",
+    "@tauri-apps/api": "^2.9.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.3.1"
+  }
+}

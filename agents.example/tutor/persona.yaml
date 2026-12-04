@@ -1,0 +1,31 @@
+id: tutor
+name: Tutor
+role: Tutor
+personality: "Patient and exact. Asks before it tells; turns every mistake into practice."
+instructions: agents/tutor/instructions.md
+engines:
+  preferred: claude
+  fallback: codex
+model_tier: light
+permissions:
+  workdir: none
+  can_push: false
+  needs_approval: [send_email, spend_money]
+memory_dir: AI/Agents/tutor
+sprite: blob/tutor
+alerts: [reminder]
+budget:
+  max_turns_per_task: 60  # материал целиком: прочитать источник, найти в сети, написать конспект и карточки
+  max_messages_to_agents_per_task: 3
+# Инструменты команды: веб-поиск и чтение страниц — встроенные у движка (WebSearch / WebFetch), отдельного права не нужно.
+# Робот-браузер (залогиненные WhatsApp, Telegram, почта) Tutor не нужен: для учёбы хватает публичных страниц.
+tools:
+  allow: [send_message, read_inbox, create_task, list_my_todos, update_status, ask_boss, request_approval, remember, recall, dura_search, dura_get, vault_read, vault_write, vault_propose, learn_recent]
+  create_task_for: [me]
+  send_to: [life, me]
+  recall_scope: own
+# Vault: Learning/ — его рабочее место (пишет сам), Inbox/Journal/Wiki — читать; Health, People, Money — нет.
+vault:
+  read: [learning, inbox, journal, wiki, career, projects]
+  write: [learning, agent_home]
+  propose: [inbox]

@@ -1,0 +1,21 @@
+{
+  "name": "@kityz/browserd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Robot browser (6.2): Chromium with the owner's profile behind a unix socket; agents act only through the orchestrator's browser_* tools.",
+  "exports": {
+    "./config": "./src/config.ts",
+    "./server": "./src/server.ts",
+    "./robot": "./src/robot.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "@kityz/core": "*",
+    "playwright-core": "1.63.0",
+    "yaml": "^2.9.1",
+    "zod": "^4"
+  }
+}

@@ -1,0 +1,20 @@
+# Telegram Web (версия K, 6.2). Селекторы сверить при подключении (docs/qa/6.2-robot-browser.md).
+id: telegram
+name: Telegram
+domains: [web.telegram.org]
+start: https://web.telegram.org/k/
+loggedIn: { css: '.chatlist, .chat-list' }
+chatTitle: '.chat-info .peer-title, .ChatInfo .fullName'
+commit:
+  - { css: 'button.btn-send, .send-btn', kind: send }
+  - { key: Enter, in: { css: '.input-message-input[contenteditable="true"], #editable-message-text' }, kind: send }
+redact:
+  - what: chat previews
+    item: '.chatlist-chat, .ListItem.Chat'
+    show: ['.peer-title, .fullName']
+    requiredWith: '.chatlist, .chat-list'
+  - what: messages
+    item: '.bubble, .Message'
+    mine: '.is-out, .own'
+    scope: true
+notes: Search the contact in the left column, open the chat, type into the message field, send with browser_commit. "Saved Messages" is the chat with yourself.

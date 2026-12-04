@@ -1,0 +1,59 @@
+{
+  "name": "kityz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && tsc -p apps/desktop/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run sprites:check && npm test",
+    "sprites:check": "node packages/sprites/src/check.ts",
+    "check-engines": "node scripts/check-engines.mjs",
+    "sandbox": "node scripts/create-sandbox.mjs",
+    "vault:sandbox": "node scripts/create-vault-sandbox.mjs",
+    "notes:fidelity": "node scripts/notes-fidelity.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:orchestrator": "npm run dev -w @kityz/orchestrator",
+    "dev:runner": "npm run dev -w @kityz/runner",
+    "dev:web": "npm run dev -w @kityz/web",
+    "build:web": "npm run build -w @kityz/web",
+    "fake-runner": "npm run fake-runner -w @kityz/orchestrator",
+    "vapid": "npm run vapid --silent -w @kityz/orchestrator",
+    "secret": "npm run secret --silent -w @kityz/orchestrator",
+    "sprites:optimize": "node packages/sprites/src/optimize.ts",
+    "budget": "node scripts/budget.mjs",
+    "update": "node scripts/update.mjs",
+    "e2e:escape": "vitest run apps/orchestrator/test/escape.test.ts",
+    "e2e:browser": "vitest run --config vitest.e2e.config.ts",
+    "eval:memory": "node apps/orchestrator/scripts/eval-memory.ts",
+    "demo:activity": "node apps/orchestrator/scripts/demo-activity.ts",
+    "test:ui": "playwright test",
+    "media": "node scripts/media.mjs",
+    "release:check": "npm run check && npm run build -w apps/web && npm run budget && npm run test:ui",
+    "desktop:dev": "npm run dev -w apps/desktop",
+    "desktop:build": "npm run build -w apps/desktop",
+    "desktop:check": "npm run check -w apps/desktop",
+    "desktop:icons": "npm run icons -w apps/desktop",
+    "config:doc": "node scripts/config-doc.mjs",
+    "scan:personal": "node scripts/scan-personal.mjs",
+    "demo": "node scripts/demo.mjs",
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/start.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24",
+    "gifenc": "^1.0.3",
+    "typescript": "^7",
+    "vitest": "^5"
+  }
+}

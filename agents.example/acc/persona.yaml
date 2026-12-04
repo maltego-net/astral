@@ -1,0 +1,33 @@
+id: acc
+name: Acc
+role: Accountant assistant (Germany)
+personality: Exact and careful, counts twice. Never pays, never moves money.
+instructions: agents/acc/instructions.md
+engines:
+  preferred: codex
+  fallback: claude
+model_tier: medium
+permissions:
+  workdir: none
+  can_push: false
+  needs_approval: [send_email, spend_money, delete, network]  # личные данные: в веб — с одобрения
+memory_dir: AI/Agents/acc
+sprite: cats/bob
+alerts: [deadline]
+budget:
+  max_turns_per_task: 40
+  max_messages_to_agents_per_task: 3
+# Инструменты (5.7): записи — только предложением; суммы в vault — только строкой Money Log от системы.
+tools:
+  allow: [send_message, read_inbox, ask_boss, remember, recall, vault_read, vault_search, vault_propose, get_document, propose_money_entries, money_summary, activity_summary, propose_deadline]
+  create_task_for: []
+  send_to: [lead, life, me]
+  recall_scope: own
+# Vault: читает всё, кроме _System; Money и Inbox — только предложением с diff; Health и People — только чтение.
+vault:
+  read: [inbox, career, projects, money, admin, legal, learning, ventures, journal, logs, wiki, archive, tasknotes, health, people]  # всё, кроме _System; Health и People — только чтение
+  write: [agent_home]
+  propose: [money, inbox]
+# Память (6.4): финансы и документы — только своя память, в общую память команды — нет.
+memory:
+  allow_team: none

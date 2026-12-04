@@ -1,0 +1,6 @@
+# Любой другой сайт (6.2): домены добавляю я сам. Финальные действия — все отправки форм и кнопки со словами
+# из config/browser-commit-words.yaml (этот детектор работает и на остальных сайтах как страховка).
+id: generic
+name: Other sites
+domains: []
+notes: Forms are submitted only with browser_commit.

@@ -1,0 +1,23 @@
+{
+  "name": "@kityz/runner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runner: connects to the orchestrator, checks paths against its whitelist, runs jobs in git worktrees.",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node --env-file-if-exists=../../.env src/main.ts"
+  },
+  "dependencies": {
+    "@kityz/core": "*",
+    "@kityz/engines": "*",
+    "@kityz/team-mcp": "*",
+    "rolldown": "^1.2.15",
+    "ws": "^8.22.0",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@kityz/orchestrator": "*",
+    "@types/ws": "^8.18.2"
+  }
+}

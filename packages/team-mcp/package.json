@@ -1,0 +1,16 @@
+{
+  "name": "@kityz/team-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Team MCP server: tools agents use to talk to the orchestrator (messages, tasks, questions, approvals)",
+  "exports": {
+    ".": "./src/server.ts",
+    "./main": "./src/main.ts"
+  },
+  "dependencies": {
+    "@kityz/core": "*",
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "zod": "^4.6.5"
+  }
+}

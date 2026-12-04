@@ -1,0 +1,23 @@
+# WhatsApp Web (6.2). Селекторы — по разметке WhatsApp Web; при подключении сверить на живом сайте (docs/qa/6.2-robot-browser.md).
+id: whatsapp
+name: WhatsApp
+domains: [web.whatsapp.com]
+start: https://web.whatsapp.com/
+loggedIn: { css: '#pane-side' }
+chatTitle: '#main header span[dir="auto"]'
+commit:
+  - { role: button, name: '/^(send|senden|отправить)$/i', kind: send }
+  - { key: Enter, in: { css: '#main footer [contenteditable="true"]' }, kind: send }
+redact:
+  # список чатов: только имя, превью последнего сообщения скрыто
+  - what: chat previews
+    item: '#pane-side [role="row"], #pane-side [role="listitem"]'
+    show: ['span[title]']
+    requiredWith: '#pane-side'
+  # открытый чат: последние 5 моих сообщений; остальное — только по readScope на этот чат
+  - what: messages
+    item: '#main [data-id], #main .message-in, #main .message-out'
+    mine: '.message-out'
+    scope: true
+    requiredWith: '#main [role="row"]'
+notes: Find the chat with the search box (type the name), open it from the list, type into the message box, then send with browser_commit (key Enter or the Send button). "Message yourself" is the chat with your own name.

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeCrew contract</title>
+<style>
+:root {
+  --bg: #f4f2ee; --panel: #ffffff; --ink: #231c22; --muted: #6d6570;
+  --line: #e2ddd6; --accent: #b8541a; --chip: #efebe5;
+  --stage-light: #f6f4f0; --card-dark: #2d2b36;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17151b; --panel: #211f27; --ink: #eeeaf0; --muted: #a39cab;
+    --line: #34313c; --accent: #f0973a; --chip: #2c2934;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17151b; --panel: #211f27; --ink: #eeeaf0; --muted: #a39cab;
+  --line: #34313c; --accent: #f0973a; --chip: #2c2934;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+.lead { color: var(--muted); margin: 0 0 16px; max-width: 75ch; }
+canvas.spr { image-rendering: pixelated; display: block; }
+.controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0;
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; border-bottom: 1px solid var(--line); }
+.ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ctl > span { color: var(--muted); font-size: 13px; }
+.seg { display: inline-flex; flex-wrap: wrap; background: var(--chip); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;
+  padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--panel); box-shadow: 0 1px 2px rgba(0,0,0,.15); font-weight: 600; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+.h { margin: 28px 0 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.team { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; border-radius: 14px; overflow-x: auto; }
+.team.light { background: var(--stage-light); border: 1px solid #e2ddd6; }
+.team.dark { background: var(--card-dark); border: 1px solid #3a3744; margin-top: 8px; }
+.team figure { margin: 0; text-align: center; font-size: 12px; }
+.team.light figure { color: #6d6570; } .team.dark figure { color: #a39cab; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+.agent { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; border: 1px solid; }
+.agent.light { background: #fff; color: #231c22; border-color: #e2ddd6; }
+.agent.dark { background: var(--card-dark); color: #eeeaf0; border-color: #3a3744; }
+.agent .who { font-weight: 700; }
+.agent .role, .agent .coat { font-size: 12.5px; opacity: .7; }
+.agent .eng { display: inline-flex; align-items: center; font-size: 12px; padding: 1px 8px;
+  border-radius: 99px; margin-top: 4px; background: rgba(127,127,127,.15); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px 0; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+tr:last-child td { border-bottom: 0; }
+td.wrap { white-space: normal; min-width: 220px; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); vertical-align: middle; }
+.hex { font: 11px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); display: block; }
+.bar { display: inline-block; width: 60px; height: 6px; border-radius: 3px; background: var(--chip); vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #3f9a4a; }
+code { background: var(--chip); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+.note p { margin: 0 0 6px; } .note p:last-child { margin: 0; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>HomeCrew · шаг 2 · контракт</h1>
+  <p class="lead">Вся команда на базовом коте C в своих окрасах. Пока меняется только палитра:
+  телосложение (плотный Felix, стройные Barsik и Sweden, пушистый Bob), пятна Stuart и аксессуары
+  появятся на шагах 5–6. Ниже — палитры и черновик <code>manifest.json</code> для согласования.</p>
+
+  <div class="controls">
+    <div class="ctl"><span>Цвета ошейника</span><div class="seg" id="pair"></div></div>
+    <div class="ctl"><span>Движок</span><div class="seg" id="eng"></div></div>
+    <div class="ctl"><span>Тёмная карточка</span><div class="seg" id="dark"></div></div>
+    <div class="ctl"><span>Моргание</span><div class="seg" id="blink"></div></div>
+  </div>
+
+  <div class="h">Команда (×4)</div>
+  <div class="team light" id="team-light"></div>
+  <div class="team dark" id="team-dark"></div>
+
+  <div class="h">Карточки агентов (×3)</div>
+  <div class="cards" id="cards"></div>
+
+  <div class="h">palette.json — цвета котов</div>
+  <div class="panel"><table id="pal"></table></div>
+
+  <div class="h">manifest.json — клипы (строки sheet)</div>
+  <div class="panel"><table id="clips"></table></div>
+
+  <div class="h">Состояния и события агента</div>
+  <div class="panel"><table id="states"></table></div>
+
+  <div class="note">
+    <p><b>anchor [16, 30]</b> — точка на полу под центром кота: x = 16 (середина кадра), y = 30 (строка, на которой стоят лапы). У каждого клипа она одна и та же, поэтому кот не прыгает при смене анимации. У широких кадров 64×32 anchor [32, 30]: кот в центре, место под предмет по бокам.</p>
+    <p><b>Ошейник</b> нарисован ключевым цветом <code>#FF00FF</code>. Приложение меняет его на цвет движка. В клипе <code>switch</code> поле <code>collarSwapFrame</code> говорит, с какого кадра ошейник уже нового цвета.</p>
+    <p><b>Звуки</b> привязаны к кадрам. <code>once</code> — только при входе в состояние, <code>quiet</code> — тихий, <code>optional</code> — можно выключить в настройках. <code>next: "@state"</code> — вернуться к анимации текущего состояния.</p>
+  </div>
+</main>
+
+<script>
+const DATA = {"cats": [{"id": "felix", "name": "Felix", "agent": "lead", "role": "Тимлид", "coat": "британец, ровный серо-голубой, самый светлый из трёх серых; глаза жёлто-янтарные", "special": "важно садится в коробку, как на трон", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACB0lEQVR4nO2ZMU/CQBTH/4iziXyAqgOY4GCisw4u+gFc1A/QxMWFpWWmXZhJ+gGIC8FVE+LgaiBhYcBBwwfAxMWpqYNpczT2+q69uxLhn5CU9vF+19d37x5XYK101Y1aUDdqgSr7IvkbVKe22wLFad2oBbbborolSxU/NQChw6rvpw5CxJYq1XxyBgDgOmbhqqSCv5llILbbgmM1g/g5XZLJL/EuxudT1ffxVi5zHcZtHKuJyWzK5RTJF5oCaXCqTVap4AsF4D+KXANuri9xsLMPIHm+UWyWTeQATB9OpNhklWM1o+Ok4FJs4iIH4PX7Drab3yarKDeUJeuEl8FKZTs6fnx6BgBcnJ9F5+bzT+FBFMnnFsHJbFpi0yqEN8xbAMCg38Og31s4xw4wzxKoi0/KgPePGfZ2jeh72+ugYd6i7XUieHjM/kaWVPJJTydsPa9ME8dHh1zb4WiMe88DgFxPf5n40SACBKSPzL/CqvnrRkjEuNv9LThhoTndcgAAL182AKYCW7KGp55PrgHsGstWWlbsEpR3BdDFX/kpQN4REpXsHSFVfOEMYBsTkWuyNkpl8zNNgb/aTV4LGj5FWVkhk88NAC/9WGASPO8N6+Bn2hMMNRyNAWChTdUpGfyVXwUSM0DWC46sPnTxtWaAzOZIFl9bAJbx5gHCewEZ8DzvBYrkr4R+AGeFuQbXnfe8AAAAAElFTkSuQmCC", "swatches": {"B": "#A4A5AB", "D": "#83858D", "t": "#A4A5AB", "W": "#B6B7BC", "U": "#A4A5AB", "i": "#C9A2A8", "N": "#6E707A", "E": "#D9AE3C", "m": "#A4A5AB", "p": "#A4A5AB", "r": "#A4A5AB", "q": "#A4A5AB", "s": "#A4A5AB"}}, {"id": "kevin", "name": "Kevin", "agent": "dev", "role": "Девелопер", "coat": "рыжий табби, яркие полоски, кремовые морда и грудь; глаза зелёные", "special": "греется на горячем ноутбуке", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACp0lEQVR4nO2YP2jbQBTGv7SFDgl40RZwncUNNqSbK9ylYMjSIVMnbx5K5wwtGpohGUQL9Vro4K1Th9ChZMpY1ckYmlCyJASyZTG4Q4eiDuZJp0OnezrppNL2A4N8f97v6e7d6e4B/6VXp9kOO812aKt9nfxbXKOB54BjtNNsh4HncM2yZYuvHQAyeLvxTOtEnrZc2eazIwBApmERbks2+HdMHAk8B30foVxWlcrkZ0aAuJ5+zd4n6sa9OQLPQeA5GPfmiTpqW3QZVMHPtQTI8PTwEu6ghenhZeI5zdEyZYOfawBI7qDFKrOlMvnaPYBGuPH8C7r37gOI15sMldssZmXFyDGZnybdS3P42gGg8Pr24LGuKd5+jdtEjh/faPtx+NvH8YuoNry+H7PGvTmLv5RV2Wm2w8iQgcjxs6vzTE6dfFYEiGpsvYmer19/BACsvnwalc0+vUj2LSECbPIzN8Gzq/MlMawI3nVHAIDN/QNs7h8kykQH+/6N8exXxWcdhL6fXGN9YzX6fzqdoOuOcDqdRHB6FvsAdznma+WzZocOE5MnP/Hw1YfMtkd7Q4w+L8BFZv9P4kdOhAhZvzKvwrb5Rgehv0m5LkOzd48AxBvNj4sdAMDy2u6innZgvyz37PNZEaBKMiyv7UZwUWXlAqrg51oCdOEo2sZUNvjsjBCAxK1LBaeDS9kZIVt8dgQQWDyTy6K6NCeLJkpt8dkDII6+eNwkUVna7Y1mcdybG0eFLT47IyQbFp2Qz9/kqBiGWdfaOvmsz6Cq89HeEAASx1TRCbFPkYSJTT5rCeg2H1kqh02/EDb5ygHICj+d5DCk7FAeG1XxWUtAeSc/GSb/+yNlH3fQMr4e2+RnDoB4t07befP0NXn5KvjalFguqkJFUmJ18v8J/QZSqG6EHIoqNgAAAABJRU5ErkJggg==", "swatches": {"B": "#F0973A", "D": "#C8691F", "t": "#B8541A", "W": "#FFE6C4", "U": "#FFE6C4", "i": "#F3A6A0", "N": "#E46F6F", "E": "#8CC63F", "m": "#B8541A", "p": "#F0973A", "r": "#B8541A", "q": "#F0973A", "s": "#B8541A"}}, {"id": "stuart", "name": "Stuart", "agent": "design", "role": "Дизайнер", "coat": "калико: белый с рыжими и чёрными пятнами; глаза золотые", "special": "оставляет следы лап на холсте и любуется", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACMUlEQVR4nO2YO0sDQRDH/75A0ULRTrhoc8JaWKRIExtRkHQiiI/KD+A3SJlvINhY+0AQi4AIWqaxSGGTwsYYTBlUCCiIroXscXd6ubl9nRj/cHCPvf3NDbNzswP8K17McTlzXG5qfJr8XuqklWIGlEmZ4/KxyWnqtGSZ4sc6gDkurxQzGBjZijVCwC92NjA2OU0yOG0+OQIAdDTCDzclE/x+GUMqxQzyJQSMMBH2NvgdHSDCDwDe2gcYGNnynlVr14Gxi0vr3vny7pFnFAN4rXHbI2OcDX6iJfDWPgAADG2efHt2dXkcgJuQCX4iB/xFdQxN5rhchNrg8ChmMzMAvoef0E9jsiwHlSUQxaIqjk9Ogg/leS1jZJVlOe88yimUMWGRHTCxUEa1pj5GVpQPkokWpRzwvLeP5719lSmUZIXPHJe/tB8Dh7gnam7/vfC4384nLYFGvQVnaty7rtaukWW5QKILh1+j3kr0oWnxSdlZePLs/DxgSJSxK4UCAEhn/9/G94zg4KRD51bYNL/rC6FEm6HX9lPg+v1mFQDQN3cKwFePN9UNs8UnOSCqIhPgsFQ3QTb5Xb8ESB0hmQpLZ0fIJD9xBPjr7bAem3eRz3Q1SnXzpTpCSeVvbORL+nKDDn5sR0hlOyqSkez7NvhKSbBRb2ktedPgd/1fIHIJ6OjGAF9hWN7+SPyeLb7VCMiX7vVuUDTwjf0FRJcWAF4O16x/PJUf2xTVYYxKUzRNflfoEzY884EEOtS7AAAAAElFTkSuQmCC", "swatches": {"B": "#F7F4EF", "D": "#D9D4DC", "t": "#F7F4EF", "W": "#F7F4EF", "U": "#F7F4EF", "i": "#F3A6A0", "N": "#E88A8A", "E": "#E3B23C", "m": "#F7F4EF", "p": "#EE9A45", "r": "#EE9A45", "q": "#3B3947", "s": "#3B3947"}}, {"id": "barsik", "name": "Barsik", "agent": "sec", "role": "Безопасник", "coat": "серо-голубой с серебристым отливом (холоднее Felix), светлая точка на лбу; глаза зелёные", "special": "шипит на жука-баг и выгоняет его с экрана", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACFUlEQVR4nO2ZsUvDQBTGvxbXzoLaulWo3TrYRRA6u4gddBahU4pLB5csDh2EZiqIcx0q/gGFgtClRQqdOji2Kji7GwdJvAZzecm9Syr1g0J6eXm/u8u7e5c74F/BKuTydiGXt3XZJ8lPU51WDRMUp4Vc3q4aJtUtWbr4gR3gOKxk0oGVCGNLlW4+OQIASB2LcF3SwV+LUpGqYaJrmba3LC5x8lOym97xVMmk0f/4lDr02nQtE9PZs5STJD9UvHjhxvlxoA2ndPCVBqx1c6/yuLI4+OQ5wLw4we72DgD/8UaxWTaRO+BwcMliE1Vdy3Sv/TqXYuMVuQNKT0WUjKKyTVRRGhQl6kKnwc2Ndff6sT8AABxU9t2y17f30JVIki+dBKez55QYVg681agBACa9Dia9zkKZWEGVFBgXnxQB8/kLstkt93+92UarUUO92XbhzrX4DJd08klvx1l6lo/OUN4rSW2HozGGD7cAoPT2l4nvVsKGTfpxfgrr5uv7cvkjCpUFzOs7AD8TzWnuCgDQmX3nf3cGtriqp59PngPEHCvOtKLEFKSaAeLir/wQIO8IhRX3jpAufugIEBcmYe5xbZRy8yMNgd+Wm7IlqPMWuaKCky/tAFn4iUA/uGqD4+BH2hN0NByNAWBhmRqnOPgrnwV8I4DrgCOqj7j4sUYA5+KIix9bByxj4wHCuQAHXOVcIEn+SugLV2CuqjyGdSgAAAAASUVORK5CYII=", "swatches": {"B": "#7F8DA6", "D": "#62708A", "t": "#7F8DA6", "W": "#9AA7BD", "U": "#7F8DA6", "i": "#C29AA8", "N": "#5A6480", "E": "#4CC27A", "m": "#EEF3FA", "p": "#7F8DA6", "r": "#7F8DA6", "q": "#7F8DA6", "s": "#7F8DA6"}}, {"id": "sweden", "name": "Sweden", "agent": "life", "role": "Лайф-менеджер", "coat": "ровный тёмно-серый, почти графитовый, самый тёмный из трёх серых; глаза жёлто-зелёные", "special": "ставит лапой огромную галочку", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAB/ElEQVR4nO2Zz0sCQRTHv0Z/gZHdjAJ/sF4CIfEgdF3wWsfof+jv6H+Ijp4F/wAPoiAE4bIZFHhrwz163S7tNm7u7JvZmVlJvyCM4/N9xjdv3syOwF7pssrVwCpXA132efIPqE4brTYoTq1yNWi02lS3ZOniH1Id2rVK2BU4i3khqy1VuvmpAWDFc7wBrlw6+EIBCPWTYsGGPiNSyeemR3w92bUKBq9vXIdxm9l4BNllYIJPLoIAUuFUG1np4AsF4D+KXAN6vUc0TmsAktcbxWbbRA7A5OVKiY2sZuNR1E4KLsUmLqEiKCOVRVAHX3gbLBaPovZ0OgEANJuXUZ/vL0Vd5srnFkFnMS+waRXCh4M+AGDleVh53lofO8Ass2+KT8oAz/tEqXQSve/YXQwHfXTsbgQP2+x3VEknnzQ74UPI8dk56nWLa+u6Dr4+3gEg0+xvEz8aRICA9FL5KKybvz8IiRjfXN8B+C00D7fPAID7pwsATAUeKxmbET65BrD7MVtpWbFbUNYdwBR/55dAagBkT2PUK6y8+cIZwB5MRD5TdVGqmi91I+T7yz/rkHcEjc1i5ntClXxuAHjpxw4iCb7p6kpEJvhSGRDKdR0AWDummpQK/s7vAokZoOoPDlkfpvhGM0Dl4UgV31gAtvHHA4QrMRXwLFdiefJ3Qt9oUq6NomP4ngAAAABJRU5ErkJggg==", "swatches": {"B": "#55555F", "D": "#3F3F48", "t": "#55555F", "W": "#676772", "U": "#55555F", "i": "#9E7C84", "N": "#34343C", "E": "#C9D23F", "m": "#55555F", "p": "#55555F", "r": "#55555F", "q": "#55555F", "s": "#55555F"}}, {"id": "dave", "name": "Dave", "agent": "legal", "role": "Юрист", "coat": "«смокинг»: чёрный с белыми мордой, манишкой и лапками; глаза жёлтые", "special": "ставит лапой печать на документ", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACDklEQVR4nO2Zv0vDQBTHvxUnQTDgVgh0yZCCW6Clrm2dBFEHVyf/AP8YJ1cHBcFJ6iqlkE2og0tByCBII5S6nkO5cEZzeXe5S4vxC6H58e59rtd3dy+vwL/y5bse812P2bJfJn+N6tSpN0Bx6rsec+oNqluybPFzB4A7vDw4zu2Eii1VtvnkCAAgdSzCbckGf12nI069AR9g6XtlySRfGgHifDq9vf7RCfEQxW2LToMy+DVqB3QVRxM8v75IOcvkK60Bf1HkAXgc3iOOJoijSSGbVRN5EXwb7hmx0ZU4qFnTgmKTFnkADs/znVJsdEXxq8NW3gYHg6vk/OPiDgCwdbaf3Ov1TpQ7sdJ83/VYp91nnXafzWdTNp9Nme96yad4zp9ze1OZoE0+KQLi+B2Os51ch+MRgmYL4XgEAN/OxTamZJNP2p+TkdzYRBg+SG2DoAt8zgBAe/9fNX7SCQZGOky+CtvmVz4RUtoFdtuLfZ6vxOzpCABQ27kBIKzAkanu2eeTBiArJ+fgtPjbmsk1wBa/8lOAXBFSlemKkC2+cgTIXnRkz0wVSk3ztabAb+mmLAXlv6KpqDDJJ1eEZMAsuMmKkC2+Vk2QKwi6C5CQppYpE/zK7wKZEWDqDw5dH2XxtaYAz8R4CCbXzZa0XZECqS2+dADE4oNqoSHdVufLl8HPLYsrUTNUpCy+TH4l9AVK2rrVhwXzTAAAAABJRU5ErkJggg==", "swatches": {"B": "#3B3947", "D": "#2A2833", "t": "#3B3947", "W": "#F5F3EE", "U": "#F5F3EE", "i": "#D98A9C", "N": "#E58BA0", "E": "#E8C547", "m": "#3B3947", "p": "#3B3947", "r": "#3B3947", "q": "#3B3947", "s": "#3B3947"}}, {"id": "bob", "name": "Bob", "agent": "acc", "role": "Бухгалтер", "coat": "коричневый табби, пушистый, светлые морда и грудь; глаза зелёно-ореховые", "special": "засыпает на горке монет", "sit": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACo0lEQVR4nO2YP2gUQRTGvwSrVJIqxXEBi3Ndm0tndYY0KYQTJCJsk8YiYJN0V4QNHoKWNoEUItgcyIlgusARzlTpkuoMKSyChZXYJOVtCnl7b9fdmbezM3uifnCwN3/e7+3Mm9mZB/yXXn69Efn1RuSq/TT5s1KjYeBBYtSvN6Iw8KRmxXLF1w4AGby/9EjrRJG2UrnmiyMAgNIwh7uSC/4NE0fCwEO3hyhdVpVs8pURwNfT55OPibpmbYww8BAGHpq1caKO2pZdBlXwCy0BMrx/NEK75WP/aJR4znLUplzwCw0Aqd3yRWWuZJOv3QNohJ+8/IS7i7cBTNZbGppu82tWjMb4N36WdC8t4WsHgMLrcvBA1xRvWRty/LR3pu0n4Z9+m7xI3obXZaxmbSziz6gq/XojIkMmIsdHF+dKzjT5ogjgWlnfjJ9P3nwAACw9XYvLDt+9TvS1EQEu+coFMro4n+FhRfDl1Q0AwFZ/gK3+IFHGHez2zoxnvyq+6CD05et33Lm1EP8fHuxheXUDw4O9GE7PvI8tueSLZocOE4/v3cSz56+UbXd3Ougf/wSAUrP/J/FjJyJEop/Nq7BrfrmP9F+gQpeh952HACYbzdyPFwCAq/ltAGwH7tlxrgq+KALykgxX89sxnMtWLqAKfqElQBeOsm1M5YIvzggBSNy68uB0cLGdEXLFF0cAgfmZPC2qy3KybKLUFV88AHz0+XGTRGVZtzeaxWZtbBwVrvjijFDaMHciff4mR3kYqq610+SLPoN5nXd3OgCQOKZyJ3ifMgkTl3zREtBtPlKHTb8QLvm5A6AKP53SYUjZoSI2quKLI4BrZX0zce1M/8/q0275xtdjl3zlHsCNZu28RfqavHwVfG1KrBA1R2VSYtPk/xO6BsQZaOHZ+3JAAAAAAElFTkSuQmCC", "swatches": {"B": "#A8784E", "D": "#7F5636", "t": "#5A3A24", "W": "#EAD7BE", "U": "#EAD7BE", "i": "#E7A9A0", "N": "#B9736A", "E": "#9DBB4A", "m": "#5A3A24", "p": "#A8784E", "r": "#5A3A24", "q": "#A8784E", "s": "#5A3A24"}}], "legend": {".": "прозрачный", "o": "контур (общий)", "P": "зрачок (общий)", "*": "блик в глазу (общий)", "K": "ошейник — ключевой цвет, приложение перекрашивает его под движок", "g": "жетон на ошейнике (общий)", "B": "шерсть", "D": "тень шерсти", "t": "полоски табби", "W": "белая зона: морда и грудь", "U": "белая зона: лапки", "i": "внутри уха", "N": "нос", "E": "радужка глаза", "m": "отметина на лбу", "p": "пятно A (калико)", "r": "полоски внутри пятна A", "q": "пятно B (калико)", "s": "полоски внутри пятна B"}, "manifest": {"version": 1, "frameSize": [32, 32], "anchor": [16, 30], "collar": {"keyColor": "#FF00FF", "engines": {"claude": "#F2555A", "codex": "#3B82F6"}}, "clips": {"sit": {"row": 0, "frames": 6, "fps": 6, "loop": true}, "wash": {"row": 1, "frames": 8, "fps": 8, "next": "sit"}, "yawn": {"row": 2, "frames": 6, "fps": 8, "next": "sit"}, "lie_down": {"row": 3, "frames": 8, "fps": 8, "next": "lie"}, "lie": {"row": 4, "frames": 4, "fps": 3, "loop": true}, "think": {"row": 5, "frames": 6, "fps": 6, "loop": true}, "read": {"row": 6, "frames": 4, "fps": 4, "loop": true}, "type": {"row": 7, "frames": 4, "fps": 12, "loop": true, "sounds": [{"frame": 1, "id": "click", "optional": true}]}, "run": {"row": 8, "frames": 6, "fps": 12, "loop": true}, "wait": {"row": 9, "frames": 6, "fps": 6, "loop": true, "sounds": [{"frame": 0, "id": "meow", "once": true}]}, "sleep": {"row": 10, "frames": 4, "fps": 2, "loop": true, "sounds": [{"frame": 0, "id": "purr", "once": true, "loop": true, "quiet": true}]}, "switch": {"row": 11, "frames": 8, "fps": 12, "next": "@state", "collarSwapFrame": 4, "sounds": [{"frame": 2, "id": "whoosh"}]}, "error": {"row": 12, "frames": 8, "fps": 10, "next": "sit", "sounds": [{"frame": 5, "id": "mug_break"}]}, "done": {"row": 13, "frames": 8, "fps": 8, "next": "sit", "sounds": [{"frame": 4, "id": "mrrr"}]}, "prey": {"row": 14, "frames": 10, "fps": 8, "next": "sit", "frameSize": [64, 32], "anchor": [32, 30]}}, "states": {"idle": {"loop": "sit", "fidgets": ["wash", "yawn"], "fidgetEverySec": [10, 25], "longIdle": {"afterSec": 120, "play": "lie_down"}}, "thinking": {"loop": "think"}, "reading": {"loop": "read"}, "editing": {"loop": "type"}, "running": {"loop": "run"}, "waiting": {"loop": "wait"}, "sleeping": {"loop": "sleep"}, "switch": {"play": "switch"}, "error": {"play": "error"}, "done": {"play": "done"}}, "events": {"started": "thinking", "thinking": "thinking", "reading": "reading", "editing": "editing", "running": "running", "needs_approval": "waiting", "waiting_for_user": "waiting", "limit_reached": "sleeping", "engine_switch": "switch", "error": "error", "done": "done"}, "cats": {"felix": {"agent": "lead", "sheet": "cats/felix/sheet.png", "special": {"row": 15, "frames": 10, "fps": 8, "next": "sit", "about": "важно садится в коробку, как на трон"}}, "kevin": {"agent": "dev", "sheet": "cats/kevin/sheet.png", "special": {"row": 15, "frames": 8, "fps": 6, "next": "sit", "about": "греется на горячем ноутбуке"}}, "stuart": {"agent": "design", "sheet": "cats/stuart/sheet.png", "special": {"row": 15, "frames": 10, "fps": 8, "next": "sit", "frameSize": [64, 32], "anchor": [32, 30], "about": "оставляет следы лап на холсте и любуется"}}, "barsik": {"agent": "sec", "sheet": "cats/barsik/sheet.png", "special": {"row": 15, "frames": 10, "fps": 10, "next": "sit", "frameSize": [64, 32], "anchor": [32, 30], "sounds": [{"frame": 3, "id": "hiss"}], "about": "шипит на жука-баг и выгоняет его с экрана"}}, "sweden": {"agent": "life", "sheet": "cats/sweden/sheet.png", "special": {"row": 15, "frames": 8, "fps": 8, "next": "sit", "frameSize": [64, 32], "anchor": [32, 30], "about": "ставит лапой огромную галочку"}}, "dave": {"agent": "legal", "sheet": "cats/dave/sheet.png", "special": {"row": 15, "frames": 8, "fps": 8, "next": "sit", "about": "ставит лапой печать на документ"}}, "bob": {"agent": "acc", "sheet": "cats/bob/sheet.png", "special": {"row": 15, "frames": 6, "fps": 4, "next": "sit", "about": "засыпает на горке монет"}}}, "specials": {"common": "prey", "role": "special"}, "props": {"yarn": {"sheet": "props/yarn.png", "frames": 4, "fps": 8}, "mug": {"sheet": "props/mug.png", "frames": 4, "fps": 10}, "book": {"sheet": "props/book.png", "frames": 1}, "laptop": {"sheet": "props/laptop.png", "frames": 2, "fps": 4}, "box": {"sheet": "props/box.png", "frames": 1}, "bug": {"sheet": "props/bug.png", "frames": 2, "fps": 8}, "coins": {"sheet": "props/coins.png", "frames": 1}, "exclaim": {"sheet": "props/exclaim.png", "frames": 2, "fps": 4}, "zzz": {"sheet": "props/zzz.png", "frames": 3, "fps": 2}, "check": {"sheet": "props/check.png", "frames": 1}, "stamp": {"sheet": "props/stamp.png", "frames": 1}}, "sounds": ["meow", "purr", "hiss", "mug_break", "whoosh", "mrrr", "click"]}, "progress": [{"clip": "sit", "row": 0, "frames": 6, "fps": 6, "loop": true, "drawn": 2}, {"clip": "wash", "row": 1, "frames": 8, "fps": 8, "next": "sit", "drawn": 0}, {"clip": "yawn", "row": 2, "frames": 6, "fps": 8, "next": "sit", "drawn": 0}, {"clip": "lie_down", "row": 3, "frames": 8, "fps": 8, "next": "lie", "drawn": 0}, {"clip": "lie", "row": 4, "frames": 4, "fps": 3, "loop": true, "drawn": 0}, {"clip": "think", "row": 5, "frames": 6, "fps": 6, "loop": true, "drawn": 0}, {"clip": "read", "row": 6, "frames": 4, "fps": 4, "loop": true, "drawn": 0}, {"clip": "type", "row": 7, "frames": 4, "fps": 12, "loop": true, "sounds": [{"frame": 1, "id": "click", "optional": true}], "drawn": 0}, {"clip": "run", "row": 8, "frames": 6, "fps": 12, "loop": true, "drawn": 0}, {"clip": "wait", "row": 9, "frames": 6, "fps": 6, "loop": true, "sounds": [{"frame": 0, "id": "meow", "once": true}], "drawn": 0}, {"clip": "sleep", "row": 10, "frames": 4, "fps": 2, "loop": true, "sounds": [{"frame": 0, "id": "purr", "once": true, "loop": true, "quiet": true}], "drawn": 0}, {"clip": "switch", "row": 11, "frames": 8, "fps": 12, "next": "@state", "collarSwapFrame": 4, "sounds": [{"frame": 2, "id": "whoosh"}], "drawn": 0}, {"clip": "error", "row": 12, "frames": 8, "fps": 10, "next": "sit", "sounds": [{"frame": 5, "id": "mug_break"}], "drawn": 0}, {"clip": "done", "row": 13, "frames": 8, "fps": 8, "next": "sit", "sounds": [{"frame": 4, "id": "mrrr"}], "drawn": 0}, {"clip": "prey", "row": 14, "frames": 10, "fps": 8, "next": "sit", "frameSize": [64, 32], "anchor": [32, 30], "drawn": 0}], "pairs": [["коралл / синий", "#F2555A", "#3B82F6"], ["фиолетовый / бирюзовый", "#8B5CF6", "#14B8A6"], ["малиновый / зелёный", "#EC4899", "#22C55E"]], "key": "#FF00FF"};
+const state = { pair: 0, eng: "claude", dark: "normal", blink: true };
+const images = {}, cache = new Map();
+const rgb = h => [0, 2, 4].map(i => parseInt(h.replace("#", "").slice(i, i + 2), 16));
+const engColor = () => state.eng === "key" ? DATA.key : DATA.pairs[state.pair][state.eng === "claude" ? 1 : 2];
+
+function seg(id, opts, key) {
+  const el = document.getElementById(id);
+  for (const [value, label, color] of opts) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = (color ? color.map(c => `<span class="dot" style="background:${c}"></span>`).join("") : "") + label;
+    b.dataset.value = JSON.stringify(value);
+    b.onclick = () => { state[key] = value; sync(); };
+    el.appendChild(b);
+  }
+}
+
+function sync() {
+  for (const [id, key] of [["pair", "pair"], ["eng", "eng"], ["dark", "dark"], ["blink", "blink"]])
+    for (const b of document.getElementById(id).children)
+      b.setAttribute("aria-pressed", String(b.dataset.value === JSON.stringify(state[key])));
+  const name = state.eng === "key" ? "ключ" : state.eng === "claude" ? "Claude" : "Codex";
+  for (const el of document.querySelectorAll(".eng"))
+    el.innerHTML = `<span class="dot" style="background:${engColor()}"></span>${name}`;
+  const bg = state.dark === "lighter" ? "#3b3947" : "#2d2b36";
+  document.documentElement.style.setProperty("--card-dark", bg);
+}
+
+function sheet(cid) {
+  const col = engColor(), k = cid + col;
+  if (cache.has(k)) return cache.get(k);
+  const img = images[cid];
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const c = document.createElement("canvas");
+  c.width = img.width; c.height = img.height;
+  const x = c.getContext("2d");
+  x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), [kr, kg, kb] = rgb(DATA.key), [r, g, b] = rgb(col);
+  for (let i = 0; i < d.data.length; i += 4)
+    if (d.data[i] === kr && d.data[i + 1] === kg && d.data[i + 2] === kb) { d.data[i] = r; d.data[i + 1] = g; d.data[i + 2] = b; }
+  x.putImageData(d, 0, 0);
+  cache.set(k, c);
+  return c;
+}
+
+function cv(cid, s, phase, dark) {
+  const c = document.createElement("canvas");
+  c.className = "spr"; c.width = c.height = 32 * s;
+  Object.assign(c.dataset, { c: cid, s, p: phase, d: dark ? "1" : "" });
+  return c;
+}
+
+const sil = document.createElement("canvas");
+function draw(t) {
+  for (const c of document.querySelectorAll("canvas.spr")) {
+    const s = +c.dataset.s, src = sheet(c.dataset.c), x = c.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    x.clearRect(0, 0, c.width, c.height);
+    if (!src) continue;
+    const p = (t + +c.dataset.p) % 4200, f = state.blink && p < 150 ? 1 : 0;
+    if (c.dataset.d && state.dark === "rim") {
+      sil.width = c.width; sil.height = c.height;
+      const sx = sil.getContext("2d");
+      sx.imageSmoothingEnabled = false;
+      sx.drawImage(src, f * 32, 0, 32, 32, 0, 0, 32 * s, 32 * s);
+      sx.globalCompositeOperation = "source-in";
+      sx.fillStyle = "rgba(255,255,255,.55)";
+      sx.fillRect(0, 0, sil.width, sil.height);
+      sx.globalCompositeOperation = "source-over";
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) x.drawImage(sil, dx, dy);
+    }
+    x.drawImage(src, f * 32, 0, 32, 32, 0, 0, 32 * s, 32 * s);
+  }
+  requestAnimationFrame(draw);
+}
+
+function build() {
+  seg("pair", DATA.pairs.map((p, i) => [i, p[0], [p[1], p[2]]]), "pair");
+  seg("eng", [["claude", "Claude"], ["codex", "Codex"], ["key", "ключ"]], "eng");
+  seg("dark", [["normal", "как есть"], ["lighter", "светлее"], ["rim", "подсветка контура"]], "dark");
+  seg("blink", [[true, "вкл"], [false, "выкл"]], "blink");
+
+  const tl = document.getElementById("team-light"), td = document.getElementById("team-dark");
+  const cards = document.getElementById("cards");
+  DATA.cats.forEach((cat, i) => {
+    const img = new Image(); img.src = cat.sit; images[cat.id] = img;
+    for (const [box, dark] of [[tl, false], [td, true]]) {
+      const f = document.createElement("figure");
+      f.appendChild(cv(cat.id, 4, i * 577 + (dark ? 300 : 0), dark));
+      f.insertAdjacentHTML("beforeend", `<figcaption>${cat.name}</figcaption>`);
+      box.appendChild(f);
+    }
+    for (const dark of [false, true]) {
+      const el = document.createElement("div");
+      el.className = "agent " + (dark ? "dark" : "light");
+      el.appendChild(cv(cat.id, 3, i * 911 + (dark ? 450 : 0), dark));
+      el.insertAdjacentHTML("beforeend", `<div><div class="who">${cat.name}</div>
+        <div class="role">${cat.role}</div><div class="coat">${cat.coat}</div><div class="eng"></div></div>`);
+      cards.appendChild(el);
+    }
+  });
+
+  const slots = Object.keys(DATA.cats[0].swatches);
+  const pal = document.getElementById("pal");
+  pal.innerHTML = `<tr><th>Кот</th>${slots.map(s => `<th title="${DATA.legend[s]}">${s}</th>`).join("")}</tr>` +
+    DATA.cats.map(c => `<tr><td><b>${c.name}</b></td>${slots.map(s =>
+      `<td><span class="sw" style="background:${c.swatches[s]}"></span><span class="hex">${c.swatches[s]}</span></td>`).join("")}</tr>`).join("") +
+    `<tr><td class="muted">символ</td>${slots.map(s => `<td class="wrap muted" style="min-width:0;font-size:11.5px">${DATA.legend[s]}</td>`).join("")}</tr>`;
+
+  const M = DATA.manifest;
+  const snd = c => (c.sounds || []).map(s => `${s.id}@${s.frame}${s.once ? " once" : ""}${s.quiet ? " quiet" : ""}${s.optional ? " opt" : ""}`).join(", ");
+  const rows = DATA.progress.map(p => `<tr><td>${p.row}</td><td><b>${p.clip}</b></td><td>${p.frames}</td><td>${p.fps}</td>
+    <td>${p.loop ? "loop" : "→ " + (p.next || "")}</td><td>${(p.frameSize || M.frameSize).join("×")}</td><td>${snd(p)}</td>
+    <td><span class="bar"><i style="width:${Math.min(100, 100 * p.drawn / p.frames)}%"></i></span>${p.drawn}/${p.frames}</td></tr>`);
+  for (const c of DATA.cats) {
+    const sp = M.cats[c.id].special;
+    rows.push(`<tr><td>${sp.row}</td><td><b>special</b> · ${c.name}</td><td>${sp.frames}</td><td>${sp.fps}</td>
+      <td>→ ${sp.next}</td><td>${(sp.frameSize || M.frameSize).join("×")}</td><td>${snd(sp)}</td><td class="wrap muted">${sp.about}</td></tr>`);
+  }
+  document.getElementById("clips").innerHTML =
+    `<tr><th>row</th><th>клип</th><th>кадров</th><th>fps</th><th>дальше</th><th>кадр</th><th>звуки</th><th>нарисовано</th></tr>` + rows.join("");
+
+  const byState = {};
+  for (const [ev, st] of Object.entries(M.events)) (byState[st] ||= []).push(ev);
+  document.getElementById("states").innerHTML = `<tr><th>состояние</th><th>что играет</th><th>события AgentEvent</th></tr>` +
+    Object.entries(M.states).map(([st, s]) => {
+      let what = s.loop ? `цикл <b>${s.loop}</b>` : `один раз <b>${s.play}</b> → idle`;
+      if (s.fidgets) what += `, иногда ${s.fidgets.join(" / ")} (раз в ${s.fidgetEverySec.join("–")} с)`;
+      if (s.longIdle) what += `, через ${s.longIdle.afterSec} с → ${s.longIdle.play}`;
+      return `<tr><td><b>${st}</b></td><td class="wrap">${what}</td><td class="wrap">${(byState[st] || []).join(", ") || "—"}</td></tr>`;
+    }).join("");
+
+  sync();
+  requestAnimationFrame(draw);
+}
+build();
+</script>
+</body>
+</html>

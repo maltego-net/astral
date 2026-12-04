@@ -1,0 +1,25 @@
+# Общие правила личного сканера (scripts/scan-personal.mjs). Публикуются и работают в CI публичного репо.
+# pattern — регулярка JS (флаги gu добавляются сами); check — дополнительная проверка в коде сканера.
+rules:
+  - id: ipv4
+    pattern: '(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d|/\d)'
+    check: ipv4 # CIDR-диапазоны (x.x.x.x/nn) не считаются; кроме 127.*, 0.0.0.0, 255.*, документационных 192.0.2/24, 198.51.100/24, 203.0.113/24
+  - id: tailnet-host
+    pattern: '[a-z0-9-]+(?:\.[a-z0-9-]+)*\.ts\.net\b'
+    flags: i
+    check: tailnet # кроме example.ts.net, tailnet.ts.net (примеры)
+  - id: abs-path-windows
+    pattern: '\b[A-Za-z]:(?:\\{1,4}|/)(?:Users|projects|home)\b'
+  - id: abs-path-unix
+    pattern: '/home/(?!(?:runner|user|agent|crew|kityz[\w-]*)\b|<)[a-z_][a-z0-9_-]+|/Users/(?!<)[A-Za-z][\w.-]+'
+  - id: phone
+    pattern: '(?<![\w+])\+\d{1,3}[ -]?\(?\d{2,5}\)?[ -]?\d{3,4}[ -]?\d{2,6}\b'
+  - id: iban
+    pattern: '\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b'
+    check: iban
+  - id: steuer-id
+    pattern: '(?<![\w.])\d{2} ?\d{3} ?\d{3} ?\d{3}(?![\w.])'
+    check: steuerId
+  - id: email
+    pattern: '[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b'
+    check: email # кроме example.com/org/net, *.example, *.test, *.invalid, *.local, noreply, git@, имён файлов (@2x.png)

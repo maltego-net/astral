@@ -1,0 +1,37 @@
+name: Install smoke
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: install (Linux)
+        if: runner.os == 'Linux'
+        run: ./scripts/install.sh --no-setup
+      - name: install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -NoSetup
+      - run: npx playwright install --with-deps chromium
+      - name: demo
+        run: node scripts/smoke.mjs --demo
+      - name: setup (single, stub engines)
+        run: npm run setup -- --non-interactive --profile single --engines stub --isolation no --port 7420
+      - name: start
+        run: node scripts/smoke.mjs --start

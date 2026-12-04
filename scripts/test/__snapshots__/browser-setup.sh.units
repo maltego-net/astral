@@ -1,0 +1,34 @@
+#### kityz-browser
+deployer ALL=(root) NOPASSWD: /usr/bin/systemctl restart kityz-browserd
+
+#### kityz-browserd.service
+[Unit]
+Description=Kityz robot browser (browserd + Chromium)
+After=network-online.target
+Wants=network-online.target
+Before=kityz-orchestrator.service
+
+[Service]
+User=kityz-browser
+Group=kityz-browser
+WorkingDirectory=/srv/kityz
+Environment=NODE_ENV=production HOME=/var/lib/kityz-browser PLAYWRIGHT_BROWSERS_PATH=/var/lib/kityz-browser/ms-playwright BROWSERD_SOCKET=/run/kityz-browser/browserd.sock BROWSERD_PROFILE=/var/lib/kityz-browser/profile
+# сеть пользователя — до запуска Chromium (+ — от root)
+ExecStartPre=+/usr/sbin/nft -f /etc/kityz/browser.nft
+ExecStart=/usr/bin/node apps/browserd/src/main.ts
+Restart=always
+RestartSec=5
+RuntimeDirectory=kityz-browser
+RuntimeDirectoryMode=0750
+UMask=0007
+MemoryMax=3G
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/kityz-browser
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

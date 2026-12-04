@@ -1,0 +1,20 @@
+# Веб-почта (6.2). По умолчанию — Gmail; другая почта — свои домены и селекторы (docs/qa/6.2-robot-browser.md).
+id: mail
+name: Mail
+domains: [mail.google.com, accounts.google.com]
+start: https://mail.google.com/mail/u/0/
+loggedIn: { css: 'div[role="main"]' }
+chatTitle: 'h3 .gD, .gD'
+commit:
+  - { role: button, name: '/^(send|senden|отправить)\b/i', kind: send }
+redact:
+  # список писем: отправитель и тема; превью текста скрыто
+  - what: mail previews
+    item: 'tr.zA'
+    show: ['.yX .yP, .yX .zF', '.bog']
+    requiredWith: 'div[role="main"] table'
+  # тело письма — только по readScope на этого отправителя
+  - what: mail bodies
+    item: '.a3s, .ii.gt'
+    scope: true
+notes: The inbox list shows senders and subjects only. To read a body you need the owner's request about that sender.

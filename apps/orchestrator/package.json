@@ -1,0 +1,41 @@
+{
+  "name": "@kityz/orchestrator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Orchestrator: tasks, jobs, events, runner connections. Never starts engines itself.",
+  "exports": {
+    "./app": "./src/app.ts",
+    "./db": "./src/db.ts",
+    "./brief": "./src/brief/text.ts",
+    "./dispatcher": "./src/dispatcher.ts",
+    "./activity": "./src/activity/service.ts"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "fake-runner": "node --env-file-if-exists=../../.env scripts/fake-runner.ts",
+    "vapid": "node scripts/vapid.ts",
+    "secret": "node scripts/secret.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^10.1.5",
+    "@fastify/websocket": "^11.3.4",
+    "@kityz/browserd": "*",
+    "@kityz/core": "*",
+    "chrono-node": "^2.10.2",
+    "fastify": "^5.12.5",
+    "ical.js": "^2.2.1",
+    "ts-fsrs": "^5.4.2",
+    "unpdf": "^1.8.1",
+    "web-push": "^3.6.7",
+    "ws": "^8.22.0",
+    "yaml": "^2.9.1",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@kityz/team-mcp": "*",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.2"
+  }
+}

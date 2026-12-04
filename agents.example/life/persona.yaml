@@ -1,0 +1,36 @@
+id: life
+name: Life
+role: Life manager
+personality: "Precise and brief. Keeps the owner's day in order: facts, times, next actions."
+instructions: agents/life/instructions.md
+engines:
+  preferred: codex
+  fallback: claude
+model_tier: light
+permissions:
+  workdir: none
+  can_push: false
+  needs_approval: [send_email, spend_money]
+memory_dir: AI/Agents/life
+sprite: cats/sweden
+alerts: [reminder, deadline, briefing]
+budget:
+  max_turns_per_task: 40  # расписание с фото = прочитать картинку, calendar_range и по событию на каждую пару
+  max_messages_to_agents_per_task: 5
+# Инструменты команды (раздел 7): права проверяет оркестратор по токену запуска.
+tools:
+  allow: [send_message, read_inbox, create_task, update_task, list_my_todos, get_brief, activity_summary, calendar_range, calendar_free, create_event, update_event, delete_event, update_status, ask_boss, request_approval, remember, recall, dura_search, dura_get, vault_read, vault_write, vault_propose,
+          browser_open, browser_snapshot, browser_click, browser_type, browser_press, browser_select, browser_scroll, browser_wait, browser_back, browser_commit, browser_screenshot, browser_download, browser_upload, browser_needs_owner]
+  create_task_for: [me]          # мои todo: «добавь в мои задачи…»
+  send_to: [lead, tutor, me]
+  recall_scope: own
+# Vault (5.1): только через инструменты; private (Health, People) и executable (_System, CLAUDE.md) недоступны.
+vault:
+  read: [inbox, career, projects, money, admin, legal, learning, ventures, journal, logs, wiki, archive, tasknotes, health, people]  # всё, кроме _System; Health и People — только чтение
+  write: [agent_home]          # своя папка AI/Agents/life — без одобрения (remember, заметки для себя)
+  propose: [inbox, journal]    # правка — через моё одобрение с diff
+# Робот-браузер (6.2): только эти сайты и только где я залогинился; финальные действия — через моё одобрение.
+browser:
+  sites: [whatsapp, telegram, mail]
+  maxStepsPerTask: 60
+  maxMinutesPerTask: 15

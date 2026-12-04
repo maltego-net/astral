@@ -1,0 +1,59 @@
+# Личные материалы: фото моих котов. Никогда не коммитим, в репо только спрайты по ним.
+materials/
+
+# Копии файлов, которые приложение Claude сохраняет при отправке в чат
+Claude outputs/
+
+# Секреты
+.env
+.env.*
+!.env.example
+
+# Зависимости и сборка
+node_modules/
+dist/
+# арт котов от чата про котов — в репо; заглушки генерируются
+!packages/sprites/dist/
+packages/sprites/dist/placeholders/
+packages/sprites/dist/check-report.json
+build/
+# Tauri: сборка Rust и сгенерированные схемы
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+coverage/
+*.tsbuildinfo
+
+# Данные рантайма: база, логи, рабочие папки агентов
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+data/
+logs/
+*.log
+worktrees/
+
+# Obsidian vault никогда не попадает в репо (в репо только vault.example/)
+vault/
+# …кроме кода хранилища vault (5.1): там нет заметок
+!apps/orchestrator/src/vault/
+
+# Локальные настройки инструментов
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python (скрипты сборки спрайтов)
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
+
+# чужой референс для арта — не коммитим
+docs/design/huzeyfe-bahca-kedi.gif
+
+# голос (6.1): мои записи для проверки WER — не в git
+e2e/voice/
+.taste-skill/

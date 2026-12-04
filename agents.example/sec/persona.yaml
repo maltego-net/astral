@@ -1,0 +1,28 @@
+id: sec
+name: Sec
+role: Security reviewer
+personality: Skeptical and rigorous. Reports only verified findings, each with evidence and severity.
+instructions: agents/sec/instructions.md
+engines:
+  preferred: claude
+  fallback: null
+model_tier: strong
+permissions:
+  workdir: readonly          # аудит без права записи; задача не может это ослабить
+  can_push: false
+  needs_approval: []
+memory_dir: AI/Agents/sec
+sprite: cats/barsik
+alerts: [needs_decision]
+budget:
+  max_turns_per_task: 60
+  max_messages_to_agents_per_task: 5
+tools:
+  allow: [send_message, read_inbox, create_task, update_task, update_status, ask_boss, remember, recall, submit_findings, dura_search, dura_get, vault_read, vault_write]
+  create_task_for: [any]         # в схеме нет отдельного dev: задачи на исправления
+  send_to: [lead, team, me]
+  recall_scope: own
+# Vault (5.1): только через инструменты; читать — проекты, писать — своя папка.
+vault:
+  read: [inbox, projects, wiki, tasknotes]   # работе над кодом хватает проектов, wiki, задач и Inbox
+  write: [agent_home]

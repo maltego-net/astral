@@ -1,0 +1,45 @@
+name: Backup
+# Раз в 3 дня: зашифрованный снимок базы с сервера (по Tailscale, SSH с принудительной командой) → artifact на 30 дней.
+# Шифрует сервер (age): здесь только шифротекст, ключ расшифровки — только у владельца. Настройка: docs/INSTALL.md → Backup.
+on:
+  schedule:
+    - cron: '17 3 */3 * *' # 03:17 UTC в 1, 4, 7 … 31 день месяца
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: backup
+jobs:
+  backup:
+    # only from a private repository: artifacts of a public one can be downloaded by anyone
+    if: ${{ github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+      - name: Fetch the encrypted snapshot
+        env:
+          KEY: ${{ secrets.BACKUP_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.BACKUP_KNOWN_HOSTS }}
+          HOST: ${{ secrets.BACKUP_HOST }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/backup && chmod 600 ~/.ssh/backup
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          out="kityz-$(date -u +%Y-%m-%d).db.gz.age"
+          ssh -i ~/.ssh/backup -o BatchMode=yes -o StrictHostKeyChecking=yes "kityz-offsite@$HOST" > "$out"
+          # не пустой и действительно age: иначе artifact не нужен, а job — красный
+          head -c 21 "$out" | grep -q '^age-encryption.org/v1'
+          test "$(stat -c%s "$out")" -gt 1024
+          ls -l "$out"
+          rm ~/.ssh/backup
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kityz-db-${{ github.run_number }}
+          path: kityz-*.db.gz.age
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

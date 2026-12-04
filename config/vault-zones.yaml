@@ -1,0 +1,25 @@
+# Зоны vault (шаг 5.1): схема по умолчанию (life areas). Папка Dave — `Home & Admin/Legal` (зашита в legal/service.ts). Права агентов — блок `vault:` в persona.yaml.
+# Пересечение зон: побеждает более конкретный шаблон. Жёсткие зоны (hidden, health, people, templates, system)
+# зашиты в код (packages/core/src/vault.ts): здесь они для справки, их пути и флаги из этого файла не читаются.
+# Файл вне всех зон — зона `other`: только чтение для меня, агентам ничего.
+zones:
+  - { name: inbox, paths: ['Inbox/**'] }
+  - { name: career, paths: ['Career/**'] }
+  - { name: projects, paths: ['Career/Projects/**'] }
+  - { name: money, paths: ['Money/**'] }
+  - { name: admin, paths: ['Home & Admin/**'] }
+  - { name: legal, paths: ['Home & Admin/Legal/**'] }
+  - { name: learning, paths: ['Learning/**'] }
+  - { name: ventures, paths: ['Ventures/**'] }
+  - { name: journal, paths: ['Journal/**'] }
+  - { name: logs, paths: ['AI/Logs/*.md'], flags: [append_only] }
+  - { name: wiki, paths: ['AI/Wiki/**'] }
+  - { name: agent_home, paths: ['AI/Agents/{agent}/**'] }
+  - { name: archive, paths: ['Archive/**'] }
+  - { name: tasknotes, paths: ['TaskNotes/**'] }
+  # справочно (в коде): health, people — только чтение агентам; templates, system — executable; hidden — hidden
+  - { name: health, paths: ['Health/**'], flags: [private] }
+  - { name: people, paths: ['People/**'], flags: [private] }
+  - { name: templates, paths: ['_System/Templates/**'], flags: [executable] }
+  - { name: system, paths: ['_System/**', 'CLAUDE.md', 'AGENTS.md', 'Home.md', 'START HERE.md'], flags: [executable] }
+  - { name: hidden, paths: ['.obsidian/**', '.git/**', '.trash/**', 'graphify-out/**'], flags: [hidden] }

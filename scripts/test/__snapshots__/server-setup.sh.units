@@ -1,0 +1,114 @@
+#### kityz-backup.service
+[Unit]
+Description=Kityz SQLite backup (VACUUM INTO, 14 days)
+
+[Service]
+Type=oneshot
+User=kityz
+ExecStart=/usr/bin/node /srv/kityz/scripts/deploy/backup.mjs /var/lib/kityz
+
+#### kityz-backup.timer
+[Unit]
+Description=Daily Kityz backup
+
+[Timer]
+OnCalendar=*-*-* 03:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
+#### kityz-deploy
+deployer ALL=(root) NOPASSWD: /usr/bin/systemctl restart kityz-orchestrator, /usr/bin/systemctl restart kityz-runner, /usr/bin/systemctl restart kityz-orchestrator kityz-runner, /usr/bin/systemctl start kityz-backup
+
+#### kityz-health.service
+[Unit]
+Description=Kityz server health collector (root, no network)
+
+[Service]
+Type=oneshot
+Group=kityz
+UMask=0027
+Environment=HEALTH_DIR=/var/lib/kityz/health KITYZ_DATA=/var/lib/kityz
+ExecStart=/usr/bin/node /usr/local/lib/kityz/health-collect.mjs
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/kityz/health
+# без сети: только unix-сокеты (systemd, tailscaled)
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+
+#### kityz-health.timer
+[Unit]
+Description=Kityz health every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
+
+#### kityz-orchestrator.service
+[Unit]
+Description=Kityz orchestrator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kityz
+Group=kityz
+WorkingDirectory=/srv/kityz
+EnvironmentFile=/etc/kityz/orchestrator.env
+Environment=HOST=127.0.0.1 PORT=7420 DB_PATH=/var/lib/kityz/kityz.db NODE_ENV=production
+ExecStart=/usr/bin/node apps/orchestrator/src/main.ts
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/kityz
+
+[Install]
+WantedBy=multi-user.target
+
+#### kityz-push-direct.service
+[Unit]
+Description=Kityz direct push (orchestrator is down)
+
+[Service]
+Type=oneshot
+User=kityz
+Group=kityz
+WorkingDirectory=/srv/kityz
+EnvironmentFile=/etc/kityz/orchestrator.env
+ExecStart=/usr/bin/node /srv/kityz/scripts/deploy/push-direct.mjs /var/lib/kityz/kityz.db
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+#### kityz-runner.service
+[Unit]
+Description=Kityz runner (crew)
+After=kityz-orchestrator.service
+Wants=kityz-orchestrator.service
+
+[Service]
+User=crew
+Group=crew
+WorkingDirectory=/srv/kityz
+EnvironmentFile=/etc/kityz/runner.env
+Environment=PATH=/home/crew/.local/bin:/usr/local/bin:/usr/bin:/bin ORCHESTRATOR_URL=ws://127.0.0.1:7420/runner RUNNER_EXECUTOR=local RUNNER_WORKTREES=/home/crew/worktrees
+ExecStart=/usr/bin/node apps/runner/src/main.ts
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+# агенты не видят БД, .env оркестратора и vault
+InaccessiblePaths=/var/lib/kityz /etc/kityz/orchestrator.env
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+{
+  "claude-success": {
+    "cli": "2.1.285 (Claude Code)",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  },
+  "claude-max-turns": {
+    "cli": "2.1.285 (Claude Code)",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  },
+  "claude-bad-model": {
+    "cli": "2.1.285 (Claude Code)",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  },
+  "claude-denied": {
+    "cli": "2.1.285 (Claude Code)",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  },
+  "codex-success": {
+    "cli": "codex-cli 0.154.0",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  },
+  "codex-apply-patch": {
+    "cli": "codex-cli 0.154.0",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  },
+  "codex-bad-model": {
+    "cli": "codex-cli 0.154.0",
+    "platform": "win32",
+    "recordedAt": "2026-09-30"
+  }
+}

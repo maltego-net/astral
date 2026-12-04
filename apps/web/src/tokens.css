@@ -1,0 +1,135 @@
+/* Дизайн-токены Astral: компоненты берут значения только отсюда.
+   Стиль true-black-flat (taste-skill, 2026-11-06): тёплый почти-чёрный, глубина — только светлотой (фон → карточка → вложенное),
+   без рамок у карточек, без теней в покое. Хром нейтральный; цвет — у агентов (их оттенок) и у данных.
+   Один сигнальный оттенок — лайм: «ждёт тебя», готово, счётчики очередей. Главная кнопка — инверсия (белая пилюля). */
+:root {
+  /* светлая тема: та же логика без цвета — тёплый светлый фон, белые карточки, чёрная главная кнопка */
+  color-scheme: light;
+  --bg: #eceef2;
+  --surface: #ffffffa6;
+  --surface-2: #1413120d;
+  --glass: #14131208;
+  --glass-2: #14131212;
+  --line: #e6e4e0;
+  --line-2: #cfccc7;
+  --text: #141312;
+  --muted: #5a5651;
+  --dim: #6b6762;
+  --hi: #000000;
+  --accent: #141312;
+  --on-accent: #ffffff;
+  --signal: #c6f24e;
+  --on-signal: #1a2205;
+  /* текст цветом сигнала: на светлом фоне лайм не читается — тёмная оливка 4.5:1 */
+  --signal-ink: #4b6b06;
+  --warn-ink: #92400e;
+  --ok: #3f6b06;
+  --warn: #b7791f;
+  --bad: #c4242a;
+  /* оттенки агентов: лицо каждого (зверёк, точка, метка); бледной подложки нет — зверёк стоит сам */
+  /* категории в графиках денег: 5 цветов в фиксированном порядке (проверены валидатором dataviz), остальное — серое */
+  --leaf: #3f9e52; --gold: #d9a637;
+  --cat-1: #2a78d6; --cat-2: #eb6834; --cat-3: #1baf7a; --cat-4: #eda100; --cat-5: #e87ba4; --cat-6: #008300; --cat-7: #6250d6; --cat-rest: #a8a49e;
+  --t-lead: #3d6fd8; --t-dev: #1f8a5b; --t-design: #c2457f; --t-sec: #a8781a; --t-life: #11869a; --t-acc: #5b6b80; --t-legal: #8a5a3c; --t-tutor: #7357d1;
+  --tint-a: 14%;
+  /* стекло (графит): край карточки — светлая кромка сверху и волосяной контур; плавающее — плотнее и с размытием */
+  --edge: inset 0 1px 0 #ffffffcc, inset 0 0 0 1px #ffffff99, 0 8px 24px -16px #2a2f3a33;
+  --float: #ffffffc7; --menu: #ffffff;
+  --blur: blur(24px) saturate(170%);
+  --ambient: radial-gradient(120% 55% at 50% -12%, #c3cfe2 0%, transparent 62%), radial-gradient(50% 28% at 88% 2%, #e2f3b833, transparent 70%);
+  --engine-claude: var(--text);
+  --engine-codex: var(--text);
+  /* тень — только у того, что парит: меню, лист, остров, тост */
+  --lift: 0 2px 6px #1413120f, 0 12px 32px #1413121f;
+  --scrim: #14131266;
+
+  /* типографика: Onest — интерфейс (латиница + кириллица), JetBrains Mono — только код, пути, ID */
+  --font: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --fs-1: 12px;
+  --fs-2: 13px;
+  --fs-3: 14px;
+  --fs-4: 16px;
+  --fs-5: 24px;
+  --track: 0;
+
+  /* отступы, радиусы, слои */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --r-1: 8px;
+  --r-2: 12px;
+  --r-3: 20px;
+  --r-pill: 999px;
+  --shadow-1: none;
+  --z-bar: 10;
+  --z-sheet: 20;
+  --z-toast: 30;
+  --tap: 44px;
+
+  /* моушен: точный, без пружины */
+  --crew-card-min: 0px;
+  --crew-context-width: 300px;
+  --crew-dot-size: 10px;
+  --crew-enter-distance: 6px;
+  --crew-stagger: 30ms;
+  --crew-state-duration: 200ms;
+  --crew-pulse-duration: 2.4s;
+  --dur-1: 90ms;
+  --dur-2: 160ms;
+  --dur-3: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: var(--ease-out);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* стекло: линза вкладок перелетает с лёгким перехлёстом, как в iOS */
+  --dur-glass: 520ms;
+  --ease-glass: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* тёмная тема (основная): по системе, или явно data-theme="dark" (переключатель в System) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0a0a0b; --surface: #ffffff0d; --surface-2: #ffffff17; --glass: #ffffff08; --glass-2: #ffffff12;
+    --line: #262422; --line-2: #3d3a37; --text: #f5f5f4; --muted: #b4b0aa; --dim: #948f89; --hi: #ffffff;
+    --accent: #f5f5f4; --on-accent: #0e0d0c; --signal: #c6f24e; --on-signal: #1a2205; --signal-ink: #c6f24e; --ok: #c6f24e; --warn: #e5a93b; --warn-ink: #e5a93b; --bad: #e5566f;
+    --leaf: #5cc46f; --gold: #e8bb4f;
+    --cat-1: #3987e5; --cat-2: #d95926; --cat-3: #199e70; --cat-4: #c98500; --cat-5: #d55181; --cat-6: #008300; --cat-7: #9085e9; --cat-rest: #5c5853;
+    --lift: 0 2px 8px #00000066, 0 16px 40px #00000099; --scrim: #000000b3;
+    --t-lead: #8fb0ff; --t-dev: #6fd3a2; --t-design: #f08fbd; --t-sec: #e8c06a; --t-life: #6fd0de; --t-acc: #a3b4c8; --t-legal: #d9a582; --t-tutor: #b9a6f7; --tint-a: 16%; --edge: inset 0 1px 0 #ffffff1c, inset 0 0 0 1px #ffffff0f; --float: #1b1b1fcc; --menu: #1e1e22; --ambient: radial-gradient(120% 55% at 50% -12%, #5b6b8059 0%, transparent 62%), radial-gradient(50% 28% at 88% 2%, #c6f24e12, transparent 70%);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0a0b; --surface: #ffffff0d; --surface-2: #ffffff17; --glass: #ffffff08; --glass-2: #ffffff12;
+  --line: #262422; --line-2: #3d3a37; --text: #f5f5f4; --muted: #b4b0aa; --dim: #948f89; --hi: #ffffff;
+  --accent: #f5f5f4; --on-accent: #0e0d0c; --signal: #c6f24e; --on-signal: #1a2205; --signal-ink: #c6f24e; --ok: #c6f24e; --warn: #e5a93b; --warn-ink: #e5a93b; --bad: #e5566f;
+    --leaf: #5cc46f; --gold: #e8bb4f;
+    --cat-1: #3987e5; --cat-2: #d95926; --cat-3: #199e70; --cat-4: #c98500; --cat-5: #d55181; --cat-6: #008300; --cat-7: #9085e9; --cat-rest: #5c5853;
+  --lift: 0 2px 8px #00000066, 0 16px 40px #00000099; --scrim: #000000b3;
+  --t-lead: #8fb0ff; --t-dev: #6fd3a2; --t-design: #f08fbd; --t-sec: #e8c06a; --t-life: #6fd0de; --t-acc: #a3b4c8; --t-legal: #d9a582; --t-tutor: #b9a6f7; --tint-a: 16%; --edge: inset 0 1px 0 #ffffff1c, inset 0 0 0 1px #ffffff0f; --float: #1b1b1fcc; --menu: #1e1e22; --ambient: radial-gradient(120% 55% at 50% -12%, #5b6b8059 0%, transparent 62%), radial-gradient(50% 28% at 88% 2%, #c6f24e12, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+    --ease-spring: linear;
+    --dur-glass: 1ms;
+    --ease-glass: linear;
+  }
+}
+
+/* оттенок по агенту: любой элемент с data-agent (зверёк, знак, метка) получает свой --tint */
+[data-agent='lead'] { --tint: var(--t-lead); }
+[data-agent='dev'] { --tint: var(--t-dev); }
+[data-agent='design'] { --tint: var(--t-design); }
+[data-agent='sec'] { --tint: var(--t-sec); }
+[data-agent='life'] { --tint: var(--t-life); }
+[data-agent='acc'] { --tint: var(--t-acc); }
+[data-agent='tutor'] { --tint: var(--t-tutor); }
+[data-agent='legal'] { --tint: var(--t-legal); }

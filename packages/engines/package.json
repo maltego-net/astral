@@ -1,0 +1,16 @@
+{
+  "name": "@kityz/engines",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Engine adapters: run claude / codex CLI headless and normalize their streams into AgentEvent",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "record-fixtures": "node scripts/record-fixtures.ts"
+  },
+  "dependencies": {
+    "@kityz/core": "*"
+  }
+}

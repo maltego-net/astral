@@ -1,0 +1,39 @@
+# Что публикуется (6.6): glob по путям из git archive. config/public.denylist сильнее этого списка.
+# ** — любые папки, * — внутри одной папки, {a,b} — варианты.
+
+# код
+apps/**
+packages/**
+scripts/**
+test/fixtures/**
+
+# настройки и примеры
+config/*.yaml
+config/*.example*
+config/browser-sites/**
+config/public.*
+agents.example/**
+
+# документы (только публичные)
+docs/{ARCHITECTURE,INSTALL,CONFIG,SECURITY-MODEL,VAULT,MEMORY,ACTIVITY,UPGRADING}.md
+docs/agents/**
+docs/media/**
+docs/release/notes-*.md
+
+# корень
+{README,CHANGELOG,THIRD_PARTY,SECURITY,CONTRIBUTING}.md
+LICENSE
+package.json
+package-lock.json
+budget.json
+tsconfig.json
+tsconfig.base.json
+vitest.config.ts
+vitest.e2e.config.ts
+playwright.config.ts
+.gitignore
+.gitattributes
+.nvmrc
+.env.example
+.githooks/**
+.github/**

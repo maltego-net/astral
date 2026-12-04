@@ -1,0 +1,43 @@
+name: Bug
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problem? Please use a private advisory instead (see SECURITY.md). Remove tokens, names, IPs and paths from logs before pasting."
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`/version` in the app or `version` in package.json, plus the commit if you run from git"
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Install profile
+      options: [demo, single, server + PC, runner]
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      description: e.g. Ubuntu 24.04, Windows 11 + WSL2
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (without secrets)
+      render: text

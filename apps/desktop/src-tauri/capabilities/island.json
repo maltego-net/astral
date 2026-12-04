@@ -1,0 +1,6 @@
+{
+  "identifier": "island",
+  "description": "Pill window: only our commands, no fs/shell/http in JS",
+  "windows": ["island"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "allow-api", "allow-live-start", "allow-island-rect", "allow-island-focus", "allow-log", "allow-open-web"]
+}

@@ -1,0 +1,43 @@
+# Никогда не публикуется (6.6), даже если попало в allowlist. Строка с ! — исключение из этого списка.
+
+# мои документы и рабочие материалы
+docs/prompts/**
+docs/PROJECT.md
+docs/qa/**
+docs/release/**
+!docs/release/notes-*.md
+scripts/release/**
+scripts/test/release-*.test.ts
+docs/research/**
+docs/screenshots/**
+docs/design/**
+docs/EASTER_EGGS.md
+**/stage-1b-*
+
+# мои персоны, фото, выгрузки
+agents/**
+materials/**
+Claude outputs/**
+
+# данные и секреты
+data/**
+test-results/**
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/.env
+**/.env.*
+!.env.example
+config/personal-blocklist*
+!config/personal-blocklist.example.txt
+**/*.local.*
+**/*.pem
+**/*.key
+**/id_ed25519*
+**/id_rsa*
+
+# сборки и мусор
+**/node_modules/**
+apps/web/dist/**
+apps/desktop/src-tauri/target/**
+apps/desktop/src-tauri/permissions/**

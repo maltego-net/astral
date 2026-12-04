@@ -1,0 +1,89 @@
+# Исключения личного сканера: точный путь + точное совпадение (match или match_sha256) + причина. Без причины — ошибка.
+# match_sha256 — для совпадений с личным чёрным списком: само слово в этот (публичный) файл не попадает.
+# Просматриваются перед каждой публикацией (6.6.5).
+exceptions:
+  - path: LICENSE
+    match_sha256:
+      - 1e24a2f12a72b00b5227b7ab1531ecc71c325ae613a3c961b099aa8eb91dfd45
+      - 0bea0fd30a0115fd7e1d6a58f9e94785e34fc5c829f3a462a330d25b9602a88f
+    reason: имя автора в MIT-лицензии
+
+  # SSRF-фильтры и их тесты: частные, служебные и публичные адреса — данные проверки, не адреса машин
+  - path: apps/orchestrator/src/icsfetch.ts
+    match: [10.0.0.0, 100.64.0.0, 169.254.0.0, 172.16.0.0, 192.0.0.0, 192.168.0.0, 198.18.0.0, 224.0.0.0, 169.254.169.254]
+    reason: границы частных диапазонов в SSRF-фильтре календарей
+  - path: apps/orchestrator/test/icsfetch.test.ts
+    match: [93.184.216.34, 10.0.0.5, 172.16.0.1, 172.31.255.255, 192.168.1.10, 100.64.0.1, 100.90.1.1, 100.127.255.255, 169.254.169.254, 169.254.1.1, 224.0.0.1, 10.0.0.1, 8.8.8.8, 100.128.0.1, 172.32.0.1]
+    reason: тест SSRF-фильтра — частные адреса блокируются, публичные (example.com, 8.8.8.8) пропускаются
+  - path: apps/desktop/src-tauri/src/guard.rs
+    match: [100.101.2.3, 192.168.1.2, 100.128.0.1]
+    reason: тест проверки адреса оркестратора в десктоп-приложении (tailnet / LAN / вне диапазона)
+  - path: packages/core/test/browser.test.ts
+    match: [10.0.0.1, 172.16.5.4, 192.168.178.1, 100.101.102.103, 169.254.1.1, 192.168.1.1, 157.240.1.1, 8.8.8.8]
+    reason: тест сетевого фильтра робот-браузера; 192.168.178.1 — адрес роутера по умолчанию у Fritz!Box
+  - path: apps/browserd/test/sites.ts
+    match: [192.168.178.1, 100.100.100.100]
+    reason: фикстура робот-браузера — LAN-роутер по умолчанию и DNS Tailscale, к которым браузер не должен ходить
+  - path: scripts/deploy/browser-setup.sh
+    match: 100.100.100.100
+    reason: DNS Tailscale (MagicDNS) — проверка, что робот-браузер его не видит
+  - path: apps/orchestrator/test/activity.test.ts
+    match: 100.64.0.1
+    reason: выдуманный адрес tailnet в фикстуре health.json (нижняя граница CGNAT)
+
+  # маскировка документов и фильтр памяти: общеизвестные тестовые номера
+  - path: apps/orchestrator/test/legal.test.ts
+    match: [DE89 3704 0044 0532 0130 00, DE89370400440532013000, 86 095 742 719, '86095742719']
+    reason: тестовый IBAN из документации банков и тестовая Steuer-ID — проверка маскировки
+  - path: apps/orchestrator/test/money.test.ts
+    match: DE89370400440532013000
+    reason: тестовый IBAN из документации банков (выписка-фикстура)
+  - path: apps/orchestrator/test/vault.test.ts
+    match: DE89 3704 0044 0532 0130 00
+    reason: тестовый IBAN из документации банков — проверка маскировки в vault_read
+  - path: packages/core/test/memory.test.ts
+    match: [+49 151 23456789, x@evil.io]
+    reason: фикстура фильтра памяти — телефон и почта не должны сохраняться
+  - path: apps/orchestrator/test/memory.test.ts
+    match: x@evil.io
+    reason: фикстура фильтра памяти
+  - path: scripts/test/scan-personal.test.ts
+    match: [100.90.1.1, 10.1.2.3, 10.1.2.4, C:\\Users, +49 151 23456789, DE89 3704 0044 0532 0130 00, me@mail.de]
+    reason: самотест сканера — каждое правило должно сработать
+
+  # политика путей: каталоги пользователя Windows — то, что запрещено агентам
+  - path: apps/orchestrator/test/policy.test.ts
+    match: C:\\Users
+    reason: тест политики — путь в профиль пользователя запрещён
+  - path: apps/orchestrator/test/team.test.ts
+    match: C:\\Users
+    reason: тест — чтение вне корней запрещено
+  - path: apps/orchestrator/test/browser.test.ts
+    match: C:\\Users
+    reason: тест — загрузка файла из профиля пользователя запрещена
+  - path: packages/core/test/attachments.test.ts
+    match: C:\\Users
+    reason: тест — путь вложения вне хранилища отвергается
+
+  # ссылка на публичный репо (владелец — мой аккаунт, решение 6.6 §0)
+  - path: README.md
+    match_sha256: 3a2a51087fcc5f5f6e4b2abd9083bce0b2ac0dfea9fc344a204ec617e7b0ffb0
+    reason: ссылка на публичный репо (git clone)
+  - path: docs/INSTALL.md
+    match_sha256: 3a2a51087fcc5f5f6e4b2abd9083bce0b2ac0dfea9fc344a204ec617e7b0ffb0
+    reason: ссылка на публичный репо (git clone)
+  - path: docs/release/notes-v1.0.0.md
+    match_sha256: 3a2a51087fcc5f5f6e4b2abd9083bce0b2ac0dfea9fc344a204ec617e7b0ffb0
+    reason: ссылки на публичный репо в release notes (clone, docs, GIF)
+  - path: CONTRIBUTING.md
+    match_sha256: 3a2a51087fcc5f5f6e4b2abd9083bce0b2ac0dfea9fc344a204ec617e7b0ffb0
+    reason: ссылка на публичный репо (git clone)
+  - path: .github/CODEOWNERS
+    match_sha256: 3a2a51087fcc5f5f6e4b2abd9083bce0b2ac0dfea9fc344a204ec617e7b0ffb0
+    reason: владелец публичного репо — ревьюер по умолчанию
+  - path: CONTRIBUTING.md
+    match: C:\Users
+    reason: пример того, чего нельзя коммитить (правило «никаких личных данных»)
+  - path: scripts/test/publish-public.test.ts
+    match: [100.90.1.1, C:\\Users, +49 151 23456789, DE89 3704 0044 0532 0130 00]
+    reason: тест гейта публикации — каждое правило сканера должно остановить публикацию

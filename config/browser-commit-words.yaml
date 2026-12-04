@@ -1,0 +1,43 @@
+# Финальные слова робот-браузера (6.2): кнопка или ссылка с таким словом в доступном имени — действие,
+# которое агент делает только через browser_commit (моё одобрение). Целые слова, без учёта регистра.
+# pay и delete_account запрещены совсем (оплаты нет до этапа 7). Порядок видов не важен: составные (с _) проверяются первыми.
+delete_account:
+  en: [delete account, close account, delete my account]
+  de: [konto löschen, konto schließen, account löschen]
+  ru: [удалить аккаунт, удалить учётную запись, удалить учетную запись]
+pay:
+  en: [buy, order, pay, checkout, place order]
+  de: [kaufen, bestellen, zahlungspflichtig, bezahlen]
+  ru: [купить, заказать, оплатить]
+send:
+  en: [send, submit, post]
+  de: [senden, absenden]
+  ru: [отправить]
+confirm:
+  en: [confirm]
+  de: [bestätigen]
+  ru: [подтвердить]
+book:
+  en: [book]
+  de: [buchen]
+  ru: [забронировать]
+sign:
+  en: [sign]
+  de: [unterschreiben]
+  ru: [подписать]
+delete:
+  en: [delete, remove]
+  de: [löschen]
+  ru: [удалить]
+subscription:
+  en: [unsubscribe, cancel subscription]
+  de: [kündigen, abonnieren]
+  ru: [отписаться]
+publish:
+  en: [publish]
+  de: [veröffentlichen]
+  ru: [опубликовать]
+apply:
+  en: [apply]
+  de: [bewerben]
+  ru: []

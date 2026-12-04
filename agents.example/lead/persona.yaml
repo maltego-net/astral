@@ -1,0 +1,29 @@
+id: lead
+name: Lead
+role: Team lead
+personality: Methodical and exact. Plans in short numbered steps, decides, assigns, follows up. No small talk.
+instructions: agents/lead/instructions.md
+engines:
+  preferred: codex
+  fallback: claude
+model_tier: medium
+permissions:
+  workdir: readonly          # читает репо, ничего в нём не меняет
+  can_push: false
+  needs_approval: []
+memory_dir: AI/Agents/lead
+sprite: cats/felix
+alerts: [blocked, needs_decision]
+budget:
+  max_turns_per_task: 60
+  max_messages_to_agents_per_task: 10
+# Инструменты команды (раздел 7): права проверяет оркестратор по токену запуска.
+tools:
+  allow: [send_message, read_inbox, create_task, update_task, list_tasks, manage_task, update_status, write_handoff, ask_boss, remember, recall, activity_summary, calendar_range, calendar_free, dura_search, dura_get, vault_read, vault_write]
+  create_task_for: [any]         # раздаёт задачи команде; в эпике — только через одобрение плана
+  send_to: [any]
+  recall_scope: all
+# Vault (5.1): только через инструменты; читать — проекты, писать — своя папка.
+vault:
+  read: [inbox, career, projects, money, admin, legal, learning, ventures, journal, logs, wiki, archive, tasknotes, health, people]  # всё, кроме _System; Health и People — только чтение
+  write: [agent_home]

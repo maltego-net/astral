@@ -1,0 +1,547 @@
+{
+  "version": 2,
+  "displaySizes": [
+    64
+  ],
+  "frameSize": [
+    64,
+    64
+  ],
+  "anchor": [
+    32,
+    60
+  ],
+  "collar": {
+    "keyColor": "#FF00FF"
+  },
+  "clips": {
+    "sit": {
+      "row": 0,
+      "frames": 24,
+      "loop": true,
+      "fps": 6
+    },
+    "wash": {
+      "row": 1,
+      "frames": 18,
+      "next": "sit",
+      "fps": 8
+    },
+    "yawn": {
+      "row": 2,
+      "frames": 16,
+      "next": "sit",
+      "fps": 8
+    },
+    "lie_down": {
+      "row": 3,
+      "frames": 24,
+      "next": "lie",
+      "fps": 10
+    },
+    "lie": {
+      "row": 4,
+      "frames": 12,
+      "loop": true,
+      "fps": 4
+    },
+    "think": {
+      "row": 5,
+      "frames": 16,
+      "loop": true,
+      "fps": 6
+    },
+    "read": {
+      "row": 6,
+      "frames": 16,
+      "loop": true,
+      "fps": 6
+    },
+    "type": {
+      "row": 7,
+      "frames": 8,
+      "loop": true,
+      "sounds": [
+        {
+          "frame": 2,
+          "id": "click",
+          "optional": true
+        }
+      ],
+      "fps": 12
+    },
+    "run": {
+      "row": 8,
+      "frames": 8,
+      "loop": true,
+      "fps": 10
+    },
+    "wait": {
+      "row": 9,
+      "frames": 16,
+      "loop": true,
+      "sounds": [
+        {
+          "frame": 0,
+          "id": "meow",
+          "once": true
+        }
+      ],
+      "fps": 8
+    },
+    "sleep": {
+      "row": 10,
+      "frames": 12,
+      "loop": true,
+      "sounds": [
+        {
+          "frame": 0,
+          "id": "purr",
+          "once": true,
+          "loop": true,
+          "quiet": true
+        }
+      ],
+      "fps": 4
+    },
+    "switch": {
+      "row": 11,
+      "frames": 12,
+      "next": "@state",
+      "collarSwapFrame": 6,
+      "sounds": [
+        {
+          "frame": 3,
+          "id": "whoosh"
+        }
+      ],
+      "fps": 12
+    },
+    "error": {
+      "row": 12,
+      "frames": 16,
+      "next": "sit",
+      "sounds": [
+        {
+          "frame": 8,
+          "id": "mug_break"
+        }
+      ],
+      "fps": 10
+    },
+    "done": {
+      "row": 13,
+      "frames": 16,
+      "next": "sit",
+      "sounds": [
+        {
+          "frame": 8,
+          "id": "mrrr"
+        }
+      ],
+      "fps": 8
+    },
+    "prey": {
+      "row": 14,
+      "frames": 16,
+      "next": "sit",
+      "frameSize": [
+        128,
+        64
+      ],
+      "anchor": [
+        64,
+        60
+      ],
+      "sounds": [
+        {
+          "frame": 14,
+          "id": "mrrr"
+        }
+      ],
+      "fps": 8
+    },
+    "gaze": {
+      "row": 16,
+      "frames": 6,
+      "frameNames": [
+        "center",
+        "left",
+        "right",
+        "up",
+        "down",
+        "blink"
+      ],
+      "eyes": [
+        24,
+        20,
+        17,
+        6
+      ],
+      "face": [
+        19,
+        10,
+        26,
+        22
+      ]
+    },
+    "ready": {
+      "row": 17,
+      "frames": 8,
+      "loop": true,
+      "fps": 6
+    },
+    "catch": {
+      "row": 18,
+      "frames": 20,
+      "next": "carry",
+      "frameSize": [
+        128,
+        64
+      ],
+      "anchor": [
+        64,
+        60
+      ],
+      "fps": 12
+    },
+    "carry": {
+      "row": 19,
+      "frames": 8,
+      "loop": true,
+      "fps": 10
+    },
+    "stand": {
+      "row": 20,
+      "frames": 10,
+      "next": "settle",
+      "fps": 8
+    },
+    "stretch": {
+      "row": 21,
+      "frames": 28,
+      "next": "sit",
+      "fps": 8
+    },
+    "knead": {
+      "row": 22,
+      "frames": 24,
+      "next": "sit",
+      "fps": 8
+    },
+    "settle": {
+      "row": 23,
+      "frames": 10,
+      "next": "sit",
+      "fps": 8
+    }
+  },
+  "states": {
+    "idle": {
+      "loop": "sit",
+      "fidgets": [
+        "wash",
+        "yawn",
+        "stretch",
+        "knead"
+      ],
+      "fidgetEverySec": [
+        18,
+        40
+      ],
+      "longIdle": {
+        "afterSec": 120,
+        "play": "lie_down"
+      }
+    },
+    "thinking": {
+      "loop": "think"
+    },
+    "reading": {
+      "loop": "read"
+    },
+    "editing": {
+      "loop": "type"
+    },
+    "running": {
+      "loop": "run"
+    },
+    "waiting": {
+      "loop": "wait"
+    },
+    "sleeping": {
+      "loop": "sleep"
+    },
+    "switch": {
+      "play": "switch"
+    },
+    "error": {
+      "play": "error"
+    },
+    "done": {
+      "play": "done"
+    },
+    "ready": {
+      "loop": "ready"
+    },
+    "catch": {
+      "play": "catch"
+    },
+    "carry": {
+      "loop": "carry"
+    },
+    "return": {
+      "loop": "run"
+    }
+  },
+  "events": {
+    "started": "thinking",
+    "thinking": "thinking",
+    "reading": "reading",
+    "editing": "editing",
+    "running": "running",
+    "needs_approval": "waiting",
+    "waiting_for_user": "waiting",
+    "limit_reached": "sleeping",
+    "engine_switched": "switch",
+    "limit_warning": "thinking",
+    "message": "editing",
+    "error": "error",
+    "done": "done",
+    "usage": "thinking"
+  },
+  "cats": {
+    "felix": {
+      "agent": "lead",
+      "sheet": "cats/felix/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 32,
+        "next": "sit",
+        "frameSize": [
+          128,
+          64
+        ],
+        "anchor": [
+          64,
+          60
+        ],
+        "sounds": [
+          {
+            "frame": 22,
+            "id": "mrrr"
+          }
+        ],
+        "about": "Важно садится в коробку, как на трон",
+        "fps": 10
+      }
+    },
+    "kevin": {
+      "agent": "dev",
+      "sheet": "cats/kevin/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 32,
+        "next": "sit",
+        "sounds": [
+          {
+            "frame": 24,
+            "id": "mrrr"
+          }
+        ],
+        "about": "Греется на тёплом закрытом ноутбуке",
+        "fps": 10
+      }
+    },
+    "markiza": {
+      "agent": "design",
+      "sheet": "cats/markiza/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 36,
+        "next": "sit",
+        "frameSize": [
+          128,
+          64
+        ],
+        "anchor": [
+          64,
+          60
+        ],
+        "sounds": [
+          {
+            "frame": 29,
+            "id": "mrrr"
+          }
+        ],
+        "about": "Рисует кистью на холсте и любуется",
+        "fps": 10
+      }
+    },
+    "barsik": {
+      "agent": "sec",
+      "sheet": "cats/barsik/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 30,
+        "next": "sit",
+        "frameSize": [
+          128,
+          64
+        ],
+        "anchor": [
+          64,
+          60
+        ],
+        "sounds": [
+          {
+            "frame": 11,
+            "id": "hiss"
+          }
+        ],
+        "about": "Шипит на жука-баг и выгоняет его с экрана",
+        "fps": 10
+      }
+    },
+    "sweden": {
+      "agent": "life",
+      "sheet": "cats/sweden/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 30,
+        "next": "sit",
+        "frameSize": [
+          128,
+          64
+        ],
+        "anchor": [
+          64,
+          60
+        ],
+        "sounds": [
+          {
+            "frame": 21,
+            "id": "mrrr"
+          }
+        ],
+        "about": "Ставит лапой огромную галочку",
+        "fps": 10
+      }
+    },
+    "dave": {
+      "agent": "legal",
+      "sheet": "cats/dave/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 28,
+        "next": "sit",
+        "frameSize": [
+          128,
+          64
+        ],
+        "anchor": [
+          64,
+          60
+        ],
+        "sounds": [
+          {
+            "frame": 21,
+            "id": "mrrr"
+          }
+        ],
+        "about": "Ставит лапой печать на документ",
+        "fps": 10
+      }
+    },
+    "bob": {
+      "agent": "acc",
+      "sheet": "cats/bob/sheet.png",
+      "special": {
+        "row": 15,
+        "frames": 28,
+        "next": "sit",
+        "frameSize": [
+          128,
+          64
+        ],
+        "anchor": [
+          64,
+          60
+        ],
+        "sounds": [
+          {
+            "frame": 20,
+            "id": "purr"
+          }
+        ],
+        "about": "Засыпает на горке монет",
+        "fps": 6
+      }
+    }
+  },
+  "specials": {
+    "common": "prey",
+    "role": "special"
+  },
+  "props": {
+    "yarn": {
+      "sheet": "props/yarn.png",
+      "frames": 4,
+      "fps": 8
+    },
+    "mug": {
+      "sheet": "props/mug.png",
+      "frames": 4,
+      "fps": 10
+    },
+    "book": {
+      "sheet": "props/book.png",
+      "frames": 1
+    },
+    "laptop": {
+      "sheet": "props/laptop.png",
+      "frames": 2,
+      "fps": 4
+    },
+    "box": {
+      "sheet": "props/box.png",
+      "frames": 1
+    },
+    "bug": {
+      "sheet": "props/bug.png",
+      "frames": 2,
+      "fps": 8
+    },
+    "coins": {
+      "sheet": "props/coins.png",
+      "frames": 1
+    },
+    "exclaim": {
+      "sheet": "props/exclaim.png",
+      "frames": 2,
+      "fps": 4
+    },
+    "zzz": {
+      "sheet": "props/zzz.png",
+      "frames": 3,
+      "fps": 2
+    },
+    "check": {
+      "sheet": "props/check.png",
+      "frames": 1
+    },
+    "stamp": {
+      "sheet": "props/stamp.png",
+      "frames": 1
+    }
+  },
+  "sounds": [
+    "meow",
+    "purr",
+    "hiss",
+    "mug_break",
+    "whoosh",
+    "mrrr",
+    "click"
+  ]
+}

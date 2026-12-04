@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    # в приватном репо: push в dev и main, остальное вручную (бесплатные минуты)
+    if: ${{ !github.event.repository.private || github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # gitleaks до check: без него тесты вливания в dev не проходят
+      - name: gitleaks (whole history)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz gitleaks
+          sudo mv gitleaks /usr/local/bin/
+          gitleaks git --redact --no-banner
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # тесты резервных копий и синхронизации: age и личность git на чистой машине
+      - run: sudo apt-get install -y -qq age && git config --global user.name ci && git config --global user.email ci@example.com
+      - run: npm ci --no-audit --no-fund
+      # сборка до check: демо-тест иначе собирает веб сам и не укладывается во время
+      - run: npm run build:web
+      - run: npm run check
+      - run: npm run budget
+        if: github.ref != 'refs/heads/dev'
+      - run: npx playwright install --with-deps chromium
+        if: github.ref != 'refs/heads/dev'
+      - run: npm run test:ui -- --project=chromium-desktop
+        if: github.ref != 'refs/heads/dev'
+      - run: npm run e2e:escape
+        if: github.ref != 'refs/heads/dev'
+      - name: shellcheck (errors)
+        run: shellcheck -S error scripts/install.sh scripts/deploy/*.sh
+      - name: personal data scan (generic rules, published files)
+        if: github.ref != 'refs/heads/dev'
+        run: node scripts/scan-personal.mjs --generic-only --public

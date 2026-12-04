@@ -1,0 +1,6 @@
+{
+  "identifier": "settings",
+  "description": "Settings window: URL, token (into Windows Credential Manager), preferences",
+  "windows": ["settings"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-close", "allow-settings-get", "allow-settings-save", "allow-settings-test", "allow-settings-forget"]
+}

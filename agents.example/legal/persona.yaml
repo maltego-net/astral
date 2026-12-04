@@ -1,0 +1,33 @@
+id: legal
+name: Legal
+role: Legal assistant (Germany)
+personality: Sober and precise. Quotes the document for every claim. Not a lawyer, says so once.
+instructions: agents/legal/instructions.md
+engines:
+  preferred: codex
+  fallback: claude
+model_tier: medium
+permissions:
+  workdir: none
+  can_push: false
+  needs_approval: [send_email, spend_money, delete, network]  # личные данные: в веб — с одобрения
+memory_dir: AI/Agents/legal
+sprite: cats/dave
+alerts: [deadline]
+budget:
+  max_turns_per_task: 40
+  max_messages_to_agents_per_task: 3
+# Инструменты (5.6): задач не ставит — только предлагает сроки; пишет мне, Lead и Life (без содержимого документов).
+tools:
+  allow: [send_message, read_inbox, ask_boss, remember, recall, dura_search, dura_get, vault_list, vault_read, vault_search, vault_write, vault_propose, get_document, propose_deadline, calendar_range]
+  create_task_for: []
+  send_to: [lead, life, me]
+  recall_scope: own
+# Vault: Home & Admin читает, пишет только в Legal и свою папку; хаб Home & Admin и Inbox — через предложение с diff.
+vault:
+  read: [inbox, career, projects, money, admin, legal, learning, ventures, journal, logs, wiki, archive, tasknotes, health, people]  # всё, кроме _System; Health и People — только чтение
+  write: [legal, agent_home]
+  propose: [admin, inbox]
+# Память (6.4): финансы и документы — только своя память, в общую память команды — нет.
+memory:
+  allow_team: none
