@@ -19,7 +19,7 @@
     "secret": "node scripts/secret.ts"
   },
   "dependencies": {
-    "@fastify/static": "^10.1.5",
+    "@fastify/static": "^11.0.0",
     "@fastify/websocket": "^11.3.4",
     "@kityz/browserd": "*",
     "@kityz/core": "*",
